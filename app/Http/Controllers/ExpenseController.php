@@ -1,0 +1,102 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Expense;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class ExpenseController extends Controller
+{
+    public function index(Request $request)
+    {
+        $query = Expense::with('user');
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+
+            $query->where(function ($q) use ($search) {
+                $q->where('expense_number', 'like', "%{$search}%")
+                    ->orWhere('category', 'like', "%{$search}%")
+                    ->orWhere('description', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('start_date')) {
+            $query->whereDate('expense_date', '>=', $request->start_date);
+        }
+
+        if ($request->filled('end_date')) {
+            $query->whereDate('expense_date', '<=', $request->end_date);
+        }
+
+        $expenses = $query->latest('expense_date')
+            ->paginate(15)
+            ->withQueryString();
+
+        $totalExpense = (clone $query)->sum('amount');
+
+        return view('admin.expenses.index', compact(
+            'expenses',
+            'totalExpense'
+        ));
+    }
+
+    public function create()
+    {
+        return view('admin.expenses.create');
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'category' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string', 'max:255'],
+            'amount' => ['required', 'numeric', 'min:1'],
+            'expense_date' => ['required', 'date'],
+            'payment_method' => ['required', 'in:cash,transfer,qris'],
+            'notes' => ['nullable', 'string'],
+        ]);
+
+        $validated['user_id'] = Auth::id();
+        $validated['expense_number'] = 'EXP-' . now()->format('YmdHis') . '-' . strtoupper(substr(uniqid(), -5));
+
+        Expense::create($validated);
+
+        return redirect()
+            ->route('admin.expenses.index')
+            ->with('success', 'Pengeluaran berhasil ditambahkan.');
+    }
+
+    public function edit(Expense $expense)
+    {
+        return view('admin.expenses.edit', compact('expense'));
+    }
+
+    public function update(Request $request, Expense $expense)
+    {
+        $validated = $request->validate([
+            'category' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string', 'max:255'],
+            'amount' => ['required', 'numeric', 'min:1'],
+            'expense_date' => ['required', 'date'],
+            'payment_method' => ['required', 'in:cash,transfer,qris'],
+            'notes' => ['nullable', 'string'],
+        ]);
+
+        $expense->update($validated);
+
+        return redirect()
+            ->route('admin.expenses.index')
+            ->with('success', 'Pengeluaran berhasil diperbarui.');
+    }
+
+    public function destroy(Expense $expense)
+    {
+        $expense->delete();
+
+        return redirect()
+            ->route('admin.expenses.index')
+            ->with('success', 'Pengeluaran berhasil dihapus.');
+    }
+}
