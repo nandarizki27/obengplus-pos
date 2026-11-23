@@ -31,9 +31,9 @@
             <div class="card-body">
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label>Supplier <span class="text-danger">*</span></label>
-                            <select name="supplier_id" class="form-control" required>
+                            <select name="supplier_id" class="form-select" required>
                                 <option value="">-- Pilih Supplier --</option>
                                 @foreach($suppliers as $supplier)
                                     <option value="{{ $supplier->id }}"
@@ -49,7 +49,7 @@
                     </div>
 
                     <div class="col-md-6">
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label>Tanggal Pembelian</label>
                             <input type="date"
                                    name="purchase_date"
@@ -60,7 +60,7 @@
                     </div>
                 </div>
 
-                <div class="form-group">
+                <div class="mb-3">
                     <label>Catatan</label>
                     <textarea name="notes"
                               class="form-control"
@@ -91,7 +91,7 @@
                             <tr>
                                 <td>
                                     <select name="product_id[]"
-                                            class="form-control product-select"
+                                            class="form-select product-select"
                                             required>
                                         <option value="">-- Pilih Produk --</option>
                                         @foreach($products as $product)
@@ -138,12 +138,12 @@
                 </div>
 
                 <button type="button" id="addRow" class="btn btn-success btn-sm">
-                    <i class="fas fa-plus"></i> Tambah Produk
+                    <i class="bi bi-plus-lg"></i> Tambah Produk
                 </button>
 
                 <hr>
 
-                <div class="text-right">
+                <div class="text-end">
                     <h4>Total Pembelian: <strong id="grandTotal">Rp 0</strong></h4>
                 </div>
             </div>
@@ -152,7 +152,7 @@
                 <button type="submit"
                         class="btn btn-primary"
                         onclick="return confirm('Simpan pembelian sebagai draft? Stok belum akan bertambah.')">
-                    <i class="fas fa-save"></i> Simpan Draft
+                    <i class="bi bi-floppy"></i> Simpan Draft
                 </button>
 
                 <a href="{{ route('admin.purchases.index') }}"

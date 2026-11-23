@@ -22,7 +22,7 @@
             <div class="card-tools">
                 <a href="{{ route('admin.products.create') }}"
                    class="btn btn-primary btn-sm">
-                    <i class="fas fa-plus"></i> Tambah Produk
+                    <i class="bi bi-plus-lg"></i> Tambah Produk
                 </a>
             </div>
         </div>
@@ -39,16 +39,14 @@
                            placeholder="Cari nama produk, SKU, atau merek..."
                            value="{{ request('search') }}">
 
-                    <div class="input-group-append">
-                        <button class="btn btn-primary" type="submit">
-                            <i class="fas fa-search"></i> Cari
-                        </button>
+                    <button class="btn btn-primary" type="submit">
+                        <i class="bi bi-search"></i> Cari
+                    </button>
 
-                        <a href="{{ route('admin.products.index') }}"
-                        class="btn btn-secondary">
-                            Reset
-                        </a>
-                    </div>
+                    <a href="{{ route('admin.products.index') }}"
+                       class="btn btn-secondary">
+                        Reset
+                    </a>
                 </div>
             </form>
 
@@ -73,6 +71,17 @@
                         @forelse($products as $product)
                             <tr>
                                 <td>{{ $products->firstItem() + $loop->index }}</td>
+                                <td>
+                                    @if($product->image)
+                                        <img src="{{ asset('storage/' . $product->image) }}"
+                                             alt="{{ $product->name }}"
+                                             class="ob-thumb">
+                                    @else
+                                        <span class="ob-thumb ob-thumb--empty" title="Belum ada foto">
+                                            <i class="bi bi-image"></i>
+                                        </span>
+                                    @endif
+                                </td>
                                 <td>{{ $product->sku }}</td>
                                 <td>
                                     <strong>{{ $product->name }}</strong>
@@ -86,35 +95,26 @@
                                 <td>Rp{{ number_format($product->selling_price, 0, ',', '.') }}</td>
                                 <td>
                                     @if($product->stock <= $product->minimum_stock)
-                                        <span class="badge badge-danger">
+                                        <span class="badge text-bg-danger">
                                             {{ $product->stock }}
                                         </span>
                                     @else
-                                        <span class="badge badge-success">
+                                        <span class="badge text-bg-success">
                                             {{ $product->stock }}
                                         </span>
                                     @endif
                                 </td>
                                 <td>
-            @if($product->image)
-                <img src="{{ asset('storage/' . $product->image) }}"
-                    alt="{{ $product->name }}"
-                    style="width: 65px; height: 55px; object-fit: cover; border-radius: 5px;">
-            @else
-                <span class="text-muted">Belum ada foto</span>
-            @endif
-        </td>
-                                <td>
                                     @if($product->is_active)
-                                        <span class="badge badge-success">Aktif</span>
+                                        <span class="badge text-bg-success">Aktif</span>
                                     @else
-                                        <span class="badge badge-secondary">Nonaktif</span>
+                                        <span class="badge text-bg-secondary">Nonaktif</span>
                                     @endif
                                 </td>
                                 <td>
                                     <a href="{{ route('admin.products.edit', $product) }}"
                                        class="btn btn-warning btn-sm">
-                                        <i class="fas fa-edit"></i> Edit
+                                        <i class="bi bi-pencil-square"></i> Edit
                                     </a>
                                     <form action="{{ route('admin.products.destroy', $product) }}"
                                           method="POST"
@@ -124,13 +124,14 @@
                                         @method('DELETE')
 
                                         <button type="submit" class="btn btn-danger btn-sm">
-                                            <i class="fas fa-trash"></i> Hapus
+                                            <i class="bi bi-trash3"></i> Hapus
                                         </button>
                                     </form>
                                     
                                     <a href="{{ route('admin.products.barcode', $product) }}"
                                        class="btn btn-info btn-sm">
-                                        <i class="fas fa-barcode"></i> Barcode
+                                        <i class="bi bi-upc-scan"></i> Barcode
+                                    </a>
                                 </td>
                             </tr>
                         @empty

@@ -28,9 +28,9 @@
         <form action="{{ route('admin.stocks.store') }}" method="POST">
             @csrf
 
-            <div class="form-group">
+            <div class="mb-3">
                 <label>Produk</label>
-                <select name="product_id" class="form-control" required>
+                <select name="product_id" class="form-select" required>
                     <option value="">-- Pilih Produk --</option>
 
                     @foreach($products as $product)
@@ -43,9 +43,9 @@
                 </select>
             </div>
 
-            <div class="form-group">
+            <div class="mb-3">
                 <label>Jenis Perubahan</label>
-                <select name="type" class="form-control" required>
+                <select name="type" class="form-select" required>
                     <option value="">-- Pilih Jenis --</option>
                     <option value="masuk" {{ old('type') == 'masuk' ? 'selected' : '' }}>
                         Stok Masuk
@@ -56,7 +56,7 @@
                 </select>
             </div>
 
-            <div class="form-group">
+            <div class="mb-3">
                 <label>Jumlah Barang</label>
                 <input type="number"
                     name="quantity"
@@ -67,7 +67,7 @@
                     required>
             </div>
 
-            <div class="form-group">
+            <div class="mb-3">
                 <label>Alasan / Keterangan</label>
                 <textarea name="notes"
                     class="form-control"
@@ -78,7 +78,7 @@
 
             <button type="submit" class="btn btn-primary"
                 onclick="return confirm('Yakin ingin menyimpan perubahan stok ini?')">
-                <i class="fas fa-save"></i> Simpan Perubahan
+                <i class="bi bi-floppy"></i> Simpan Perubahan
             </button>
 
             <a href="{{ route('admin.stocks.index') }}" class="btn btn-secondary">

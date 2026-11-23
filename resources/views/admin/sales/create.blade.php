@@ -45,7 +45,7 @@
                                             data-name="{{ $product->name }}"
                                             data-price="{{ $product->selling_price }}"
                                             data-stock="{{ $product->stock }}">
-                                            <i class="fas fa-plus"></i> Tambah
+                                            <i class="bi bi-plus-lg"></i> Tambah
                                         </button>
                                     </td>
                                 </tr>
@@ -95,28 +95,28 @@
                     <input type="hidden" name="total" id="totalInput">
 
                     
-<div class="form-group mt-3">
+<div class="mb-3 mt-3">
     <label>Jumlah Pembayaran</label>
     <input type="number" name="paid_amount" id="paidAmount" class="form-control" min="0" required>
 
     <div class="row mt-2">
         <div class="col-6 mb-2">
-            <button type="button" class="btn btn-outline-primary btn-block payment-option" data-value="exact">
+            <button type="button" class="btn btn-outline-primary w-100 payment-option" data-value="exact">
                 Uang Pas
             </button>
         </div>
         <div class="col-6 mb-2">
-            <button type="button" class="btn btn-outline-primary btn-block payment-option" data-value="50000">
+            <button type="button" class="btn btn-outline-primary w-100 payment-option" data-value="50000">
                 Rp50.000
             </button>
         </div>
         <div class="col-6 mb-2">
-            <button type="button" class="btn btn-outline-primary btn-block payment-option" data-value="100000">
+            <button type="button" class="btn btn-outline-primary w-100 payment-option" data-value="100000">
                 Rp100.000
             </button>
         </div>
         <div class="col-6 mb-2">
-            <button type="button" class="btn btn-outline-primary btn-block payment-option" data-value="200000">
+            <button type="button" class="btn btn-outline-primary w-100 payment-option" data-value="200000">
                 Rp200.000
             </button>
         </div>
@@ -128,27 +128,27 @@
 </div>
 
 
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label>Metode Pembayaran</label>
-                        <select name="payment_method" class="form-control" required>
+                        <select name="payment_method" class="form-select" required>
                             <option value="cash">Tunai</option>
                             <option value="transfer">Transfer</option>
                             <option value="qris">QRIS</option>
                         </select>
                     </div>
 
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label>Kembalian</label>
                         <h4 id="changeAmount">Rp 0</h4>
                     </div>
 
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label>Catatan (Opsional)</label>
                         <textarea name="notes" class="form-control" rows="2"></textarea>
                     </div>
 
-                    <button type="submit" class="btn btn-success btn-block" id="submitSale">
-                        <i class="fas fa-cash-register"></i> Simpan Transaksi
+                    <button type="submit" class="btn btn-success w-100" id="submitSale">
+                        <i class="bi bi-cash-coin"></i> Simpan Transaksi
                     </button>
                 </div>
             </div>
@@ -338,7 +338,7 @@ document.getElementById('saleForm').addEventListener('submit', function (event) 
     }
 
     submitButton.disabled = true;
-    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses Transaksi...';
+    submitButton.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Memproses Transaksi...';
 });
 
 

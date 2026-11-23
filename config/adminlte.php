@@ -78,11 +78,11 @@ return [
     */
 
     'logo' => '<b>OBENGPLUS</b>',
-    'logo_img' => 'vendor/adminlte/dist/assets/img/AdminLTELogo.png',
-    'logo_img_class' => 'brand-image opacity-75 shadow',
+    'logo_img' => 'images/obengplus-mark.svg',
+    'logo_img_class' => 'brand-image',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs opacity-75',
-    'logo_img_alt' => 'Admin Logo',
+    'logo_img_alt' => 'OBENGPLUS',
 
     /*
     |--------------------------------------------------------------------------
@@ -133,7 +133,7 @@ return [
     */
 
     'preloader' => [
-        'enabled' => true,
+        'enabled' => false,
         'mode' => 'fullscreen',
         'img' => [
             'path' => 'vendor/adminlte/dist/assets/img/AdminLTELogo.png',
@@ -190,7 +190,7 @@ return [
     */
 
     'use_route_url' => false,
-    'dashboard_url' => 'home',
+    'dashboard_url' => '/',
     'logout_url' => 'logout',
 
     // The HTTP method spoofed on the logout form. Set it to 'GET' when your
@@ -396,8 +396,8 @@ return [
 
     'color_mode' => [
         'enabled' => true,
-        'default' => 'auto',
-        'remember' => true,
+        'default' => 'light',
+        'remember' => false,
         'no_flash_script' => true,
 
         // Register the color mode routes of the package (the server side dark
@@ -410,7 +410,7 @@ return [
         // some browsers to colorize parts of their user interface.
 
         'theme_color' => [
-            'light' => '#0d6efd',
+            'light' => '#15181e',
             'dark' => '#1a1a1a',
         ],
     ],
@@ -525,7 +525,7 @@ return [
 
     'classes_body' => 'bg-body-tertiary',
     'classes_brand' => '',
-    'classes_brand_text' => 'fw-light',
+    'classes_brand_text' => '',
     'classes_wrapper' => '',
     'classes_content_wrapper' => '',
     'classes_footer' => '',
@@ -533,7 +533,7 @@ return [
     'classes_content' => '',
     'classes_content_top_area' => '',
     'classes_content_bottom_area' => '',
-    'classes_sidebar' => 'bg-body-secondary shadow',
+    'classes_sidebar' => '',
     'classes_sidebar_nav' => '',
     'classes_topnav' => 'bg-body',
     'classes_topnav_nav' => 'navbar-expand',
@@ -768,14 +768,13 @@ return [
     // MENU ADMIN
     // =========================
     [
-        'text' => 'MENU ADMIN',
-        'header' => true,
+        'header' => 'MENU ADMIN',
         'can' => 'admin-access',
     ],
     [
         'text' => 'Dashboard',
         'route' => 'admin.dashboard',
-        'icon' => 'fas fa-tachometer-alt',
+        'icon' => 'bi bi-speedometer2',
         'can' => 'admin-access',
     ],
     
@@ -788,19 +787,16 @@ return [
             'text' => 'Kategori',
             'route' => 'admin.categories.index',
             'icon' => 'bi bi-tags',
-            'icon_color' => 'success',
         ],
         [
             'text' => 'Produk',
             'route' => 'admin.products.index',
             'icon' => 'bi bi-box-seam',
-            'icon_color' => 'info',
         ],
         [
             'text' => 'Supplier',
             'route' => 'admin.suppliers.index',
             'icon' => 'bi bi-truck',
-            'icon_color' => 'warning',
         ],
     ],
 ],
@@ -808,43 +804,43 @@ return [
     [
         'text' => 'Persediaan',
         'route' => 'admin.stocks.index',
-        'icon' => 'fas fa-warehouse',
+        'icon' => 'bi bi-boxes',
         'can' => 'admin-access',
     ],
     [
         'text' => 'Pembelian',
         'route' => 'admin.purchases.index',
-        'icon' => 'fas fa-shopping-basket',
+        'icon' => 'bi bi-bag',
         'can' => 'admin-access',
     ],
     [
         'text' => 'Transaksi Penjualan',
         'route' => 'admin.sales.index',
-        'icon' => 'fas fa-cash-register',
+        'icon' => 'bi bi-cash-coin',
         'can' => 'admin-access',
     ],
     [
         'text' => 'Laporan',
         'route' => 'admin.reports.index',
-        'icon' => 'fas fa-chart-bar',
+        'icon' => 'bi bi-bar-chart-line',
         'can' => 'admin-access',
     ],
     [
         'text' => 'Pengeluaran',
         'route' => 'admin.expenses.index',
-        'icon' => 'fas fa-cogs',
+        'icon' => 'bi bi-wallet2',
         'can' => 'admin-access',
     ],
     [
         'text' => 'Manajemen Pengguna',
         'route' => 'admin.users.index',
-        'icon' => 'fas fa-user-cog',
+        'icon' => 'bi bi-people',
         'can' => 'admin-access',
     ],
     [
         'text' => 'Laporan Laba Rugi',
         'route' => 'admin.profit-reports.index',
-        'icon' => 'fas fa-chart-pie',
+        'icon' => 'bi bi-pie-chart',
         'can' => 'admin-access',
     ],
 
@@ -852,26 +848,25 @@ return [
     // MENU KASIR
     // =========================
     [
-        'text' => 'MENU KASIR',
-        'header' => true,
+        'header' => 'MENU KASIR',
         'can' => 'cashier-access',
     ],
     [
         'text' => 'Dashboard Kasir',
         'route' => 'kasir.dashboard',
-        'icon' => 'fas fa-tachometer-alt',
+        'icon' => 'bi bi-speedometer2',
         'can' => 'cashier-access',
     ],
     [
         'text' => 'Transaksi Penjualan',
         'route' => 'kasir.sales.create',
-        'icon' => 'fas fa-cash-register',
+        'icon' => 'bi bi-cash-coin',
         'can' => 'cashier-access',
     ],
     [
         'text' => 'Riwayat Transaksi',
         'route' => 'kasir.sales.index',
-        'icon' => 'fas fa-history',
+        'icon' => 'bi bi-clock-history',
         'can' => 'cashier-access',
     ],
 ],
@@ -910,6 +905,16 @@ return [
     */
 
     'plugins' => [
+        'ObengplusTheme' => [
+            'active' => true,
+            'files' => [
+                [
+                    'type' => 'css',
+                    'asset' => true,
+                    'location' => 'css/obengplus.css?v=' . (@filemtime(public_path('css/obengplus.css')) ?: 1),
+                ],
+            ],
+        ],
         'Datatables' => [
             'active' => false,
             'files' => [

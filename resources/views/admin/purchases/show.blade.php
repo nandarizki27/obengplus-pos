@@ -27,9 +27,9 @@
 
             <div class="card-tools">
                 @if($purchase->status === 'draft')
-                    <span class="badge badge-warning">Draft</span>
+                    <span class="badge text-bg-warning">Draft</span>
                 @else
-                    <span class="badge badge-success">Barang Masuk</span>
+                    <span class="badge text-bg-success">Barang Masuk</span>
                 @endif
             </div>
         </div>
@@ -87,7 +87,7 @@
 
                     <tfoot>
                         <tr>
-                            <th colspan="5" class="text-right">Total Pembelian</th>
+                            <th colspan="5" class="text-end">Total Pembelian</th>
                             <th>Rp {{ number_format($purchase->total, 0, ',', '.') }}</th>
                         </tr>
                     </tfoot>
@@ -108,7 +108,7 @@
                     @csrf
 
                     <button type="submit" class="btn btn-success">
-                        <i class="fas fa-check"></i> Konfirmasi Barang Masuk
+                        <i class="bi bi-check-lg"></i> Konfirmasi Barang Masuk
                     </button>
                 </form>
             @endif

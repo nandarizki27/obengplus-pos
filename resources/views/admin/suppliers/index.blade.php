@@ -21,7 +21,7 @@
             <div class="card-tools">
                 <a href="{{ route('admin.suppliers.create') }}"
                    class="btn btn-primary btn-sm">
-                    <i class="fas fa-plus"></i> Tambah Supplier
+                    <i class="bi bi-plus-lg"></i> Tambah Supplier
                 </a>
             </div>
         </div>
@@ -38,14 +38,12 @@
                            placeholder="Cari nama, perusahaan, atau telepon..."
                            value="{{ request('search') }}">
 
-                    <div class="input-group-append">
-                        <button class="btn btn-primary">
-                            <i class="fas fa-search"></i> Cari
-                        </button>
+                    <button class="btn btn-primary">
+                        <i class="bi bi-search"></i> Cari
+                    </button>
 
-                        <a href="{{ route('admin.suppliers.index') }}"
-                           class="btn btn-secondary">Reset</a>
-                    </div>
+                    <a href="{{ route('admin.suppliers.index') }}"
+                       class="btn btn-secondary">Reset</a>
                 </div>
             </form>
 
@@ -73,15 +71,15 @@
                                 <td>{{ $supplier->email ?? '-' }}</td>
                                 <td>
                                     @if($supplier->is_active)
-                                        <span class="badge badge-success">Aktif</span>
+                                        <span class="badge text-bg-success">Aktif</span>
                                     @else
-                                        <span class="badge badge-secondary">Nonaktif</span>
+                                        <span class="badge text-bg-secondary">Nonaktif</span>
                                     @endif
                                 </td>
                                 <td>
                                     <a href="{{ route('admin.suppliers.edit', $supplier) }}"
                                        class="btn btn-warning btn-sm">
-                                        <i class="fas fa-edit"></i> Edit
+                                        <i class="bi bi-pencil-square"></i> Edit
                                     </a>
 
                                     <form action="{{ route('admin.suppliers.destroy', $supplier) }}"
@@ -92,7 +90,7 @@
                                         @method('DELETE')
 
                                         <button class="btn btn-danger btn-sm">
-                                            <i class="fas fa-trash"></i> Hapus
+                                            <i class="bi bi-trash3"></i> Hapus
                                         </button>
                                     </form>
                                 </td>

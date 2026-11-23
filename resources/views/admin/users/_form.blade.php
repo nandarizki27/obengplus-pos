@@ -1,4 +1,4 @@
-<div class="form-group">
+<div class="mb-3">
     <label>Nama Lengkap</label>
     <input type="text" name="name"
         class="form-control @error('name') is-invalid @enderror"
@@ -9,7 +9,7 @@
     @enderror
 </div>
 
-<div class="form-group">
+<div class="mb-3">
     <label>Email</label>
     <input type="email" name="email"
         class="form-control @error('email') is-invalid @enderror"
@@ -20,9 +20,9 @@
     @enderror
 </div>
 
-<div class="form-group">
+<div class="mb-3">
     <label>Role / Hak Akses</label>
-    <select name="role" class="form-control @error('role') is-invalid @enderror" required>
+    <select name="role" class="form-select @error('role') is-invalid @enderror" required>
         <option value="">Pilih Role</option>
         <option value="admin" {{ old('role', $user->role ?? '') === 'admin' ? 'selected' : '' }}>
             Admin
@@ -36,7 +36,7 @@
     @enderror
 </div>
 
-<div class="form-group">
+<div class="mb-3">
     <label>Password {{ isset($user) ? '(Kosongkan jika tidak ingin mengganti)' : '' }}</label>
     <input type="password" name="password"
         class="form-control @error('password') is-invalid @enderror"
@@ -47,7 +47,7 @@
     @enderror
 </div>
 
-<div class="form-group">
+<div class="mb-3">
     <label>Konfirmasi Password</label>
     <input type="password" name="password_confirmation"
         class="form-control"

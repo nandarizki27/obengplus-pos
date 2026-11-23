@@ -29,7 +29,7 @@
                 </div>
 
                 <div class="col-md-4 d-flex align-items-end mt-3">
-                    <button type="submit" class="btn btn-primary mr-2">
+                    <button type="submit" class="btn btn-primary me-2">
                         Tampilkan
                     </button>
 
@@ -51,49 +51,49 @@
 
 <div class="row">
     <div class="col-lg-3 col-6">
-        <div class="small-box bg-info">
-            <div class="inner">
-                <h3>Rp {{ number_format($totalRevenue, 0, ',', '.') }}</h3>
-                <p>Total Omzet</p>
-            </div>
-            <div class="icon">
-                <i class="fas fa-shopping-cart"></i>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-lg-3 col-6">
-        <div class="small-box bg-warning">
-            <div class="inner">
-                <h3>Rp {{ number_format($totalCost, 0, ',', '.') }}</h3>
-                <p>Harga Pokok Penjualan</p>
-            </div>
-            <div class="icon">
-                <i class="fas fa-box"></i>
+        <div class="ob-stat ob-stat--info">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-cart3"></i></span>
+                <div>
+                    <span class="ob-stat-label">Total Omzet</span>
+                    <strong class="ob-stat-value">Rp {{ number_format($totalRevenue, 0, ',', '.') }}</strong>
+                </div>
             </div>
         </div>
     </div>
 
     <div class="col-lg-3 col-6">
-        <div class="small-box bg-success">
-            <div class="inner">
-                <h3>Rp {{ number_format($grossProfit, 0, ',', '.') }}</h3>
-                <p>Laba Kotor</p>
-            </div>
-            <div class="icon">
-                <i class="fas fa-chart-line"></i>
+        <div class="ob-stat ob-stat--warn">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-box-seam"></i></span>
+                <div>
+                    <span class="ob-stat-label">Harga Pokok Penjualan</span>
+                    <strong class="ob-stat-value">Rp {{ number_format($totalCost, 0, ',', '.') }}</strong>
+                </div>
             </div>
         </div>
     </div>
 
     <div class="col-lg-3 col-6">
-        <div class="small-box bg-danger">
-            <div class="inner">
-                <h3>Rp {{ number_format($totalExpense, 0, ',', '.') }}</h3>
-                <p>Pengeluaran Operasional</p>
+        <div class="ob-stat ob-stat--success">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-graph-up"></i></span>
+                <div>
+                    <span class="ob-stat-label">Laba Kotor</span>
+                    <strong class="ob-stat-value">Rp {{ number_format($grossProfit, 0, ',', '.') }}</strong>
+                </div>
             </div>
-            <div class="icon">
-                <i class="fas fa-wallet"></i>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-6">
+        <div class="ob-stat ob-stat--danger">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-wallet2"></i></span>
+                <div>
+                    <span class="ob-stat-label">Pengeluaran Operasional</span>
+                    <strong class="ob-stat-value">Rp {{ number_format($totalExpense, 0, ',', '.') }}</strong>
+                </div>
             </div>
         </div>
     </div>

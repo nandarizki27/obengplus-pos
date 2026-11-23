@@ -11,62 +11,54 @@
 @section('content')
 <div class="row">
     <div class="col-lg-3 col-6">
-        <div class="small-box bg-success">
-            <div class="inner">
-                <h3>Rp {{ number_format($todayRevenue, 0, ',', '.') }}</h3>
-                <p>Omzet Hari Ini</p>
+        <div class="ob-stat ob-stat--success">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-cash-stack"></i></span>
+                <div>
+                    <span class="ob-stat-label">Omzet Hari Ini</span>
+                    <strong class="ob-stat-value">Rp {{ number_format($todayRevenue, 0, ',', '.') }}</strong>
+                </div>
             </div>
-            <div class="icon">
-                <i class="fas fa-money-bill-wave"></i>
-            </div>
-            <a href="{{ route('admin.sales.index') }}" class="small-box-footer">
-                Lihat Penjualan <i class="fas fa-arrow-circle-right"></i>
-            </a>
+            <a href="{{ route('admin.sales.index') }}" class="ob-stat-link">Lihat Penjualan <i class="bi bi-arrow-right"></i></a>
         </div>
     </div>
 
     <div class="col-lg-3 col-6">
-        <div class="small-box bg-info">
-            <div class="inner">
-                <h3>{{ $todayTransactions }}</h3>
-                <p>Transaksi Hari Ini</p>
+        <div class="ob-stat ob-stat--info">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-cart3"></i></span>
+                <div>
+                    <span class="ob-stat-label">Transaksi Hari Ini</span>
+                    <strong class="ob-stat-value">{{ $todayTransactions }}</strong>
+                </div>
             </div>
-            <div class="icon">
-                <i class="fas fa-shopping-cart"></i>
-            </div>
-            <a href="{{ route('admin.sales.index') }}" class="small-box-footer">
-                Lihat Transaksi <i class="fas fa-arrow-circle-right"></i>
-            </a>
+            <a href="{{ route('admin.sales.index') }}" class="ob-stat-link">Lihat Transaksi <i class="bi bi-arrow-right"></i></a>
         </div>
     </div>
 
     <div class="col-lg-3 col-6">
-        <div class="small-box bg-primary">
-            <div class="inner">
-                <h3>{{ $totalProducts }}</h3>
-                <p>Total Produk Aktif</p>
+        <div class="ob-stat ob-stat--gold">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-box-seam"></i></span>
+                <div>
+                    <span class="ob-stat-label">Total Produk Aktif</span>
+                    <strong class="ob-stat-value">{{ $totalProducts }}</strong>
+                </div>
             </div>
-            <div class="icon">
-                <i class="fas fa-box"></i>
-            </div>
-            <a href="{{ route('admin.products.index') }}" class="small-box-footer">
-                Lihat Produk <i class="fas fa-arrow-circle-right"></i>
-            </a>
+            <a href="{{ route('admin.products.index') }}" class="ob-stat-link">Lihat Produk <i class="bi bi-arrow-right"></i></a>
         </div>
     </div>
 
     <div class="col-lg-3 col-6">
-        <div class="small-box bg-warning">
-            <div class="inner">
-                <h3>{{ $lowStockCount }}</h3>
-                <p>Stok Menipis</p>
+        <div class="ob-stat ob-stat--warn">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-exclamation-triangle"></i></span>
+                <div>
+                    <span class="ob-stat-label">Stok Menipis</span>
+                    <strong class="ob-stat-value">{{ $lowStockCount }}</strong>
+                </div>
             </div>
-            <div class="icon">
-                <i class="fas fa-exclamation-triangle"></i>
-            </div>
-            <a href="#stok-menipis" class="small-box-footer">
-                Periksa Stok <i class="fas fa-arrow-circle-right"></i>
-            </a>
+            <a href="#stok-menipis" class="ob-stat-link">Periksa Stok <i class="bi bi-arrow-right"></i></a>
         </div>
     </div>
 </div>
@@ -76,7 +68,7 @@
         <div class="card">
             <div class="card-header">
                 <h3 class="card-title">
-                    <i class="fas fa-chart-bar mr-1"></i>
+                    <i class="bi bi-bar-chart-line me-1"></i>
                     Penjualan 7 Hari Terakhir
                 </h3>
             </div>
@@ -111,7 +103,7 @@
         <div class="card">
             <div class="card-header">
                 <h3 class="card-title">
-                    <i class="fas fa-exclamation-circle text-warning mr-1"></i>
+                    <i class="bi bi-exclamation-circle text-warning me-1"></i>
                     Stok Menipis
                 </h3>
             </div>
@@ -129,7 +121,7 @@
                             <tr>
                                 <td>{{ $product->name }}</td>
                                 <td>
-                                    <span class="badge badge-danger">
+                                    <span class="badge text-bg-danger">
                                         {{ $product->stock }}
                                     </span>
                                 </td>
@@ -157,7 +149,7 @@
 <div class="card">
     <div class="card-header">
         <h3 class="card-title">
-            <i class="fas fa-history mr-1"></i>
+            <i class="bi bi-clock-history me-1"></i>
             Transaksi Terbaru
         </h3>
         <div class="card-tools">

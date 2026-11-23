@@ -16,13 +16,13 @@
 
 <div class="row">
     <div class="col-md-4">
-        <div class="small-box bg-danger">
-            <div class="inner">
-                <h3>Rp {{ number_format($totalExpense, 0, ',', '.') }}</h3>
-                <p>Total Pengeluaran Sesuai Filter</p>
-            </div>
-            <div class="icon">
-                <i class="fas fa-money-bill-wave"></i>
+        <div class="ob-stat ob-stat--danger">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-cash-stack"></i></span>
+                <div>
+                    <span class="ob-stat-label">Total Pengeluaran Sesuai Filter</span>
+                    <strong class="ob-stat-value">Rp {{ number_format($totalExpense, 0, ',', '.') }}</strong>
+                </div>
             </div>
         </div>
     </div>
@@ -33,7 +33,7 @@
         <h3 class="card-title">Daftar Pengeluaran</h3>
         <div class="card-tools">
             <a href="{{ route('admin.expenses.create') }}" class="btn btn-primary btn-sm">
-                <i class="fas fa-plus"></i> Tambah Pengeluaran
+                <i class="bi bi-plus-lg"></i> Tambah Pengeluaran
             </a>
         </div>
     </div>
@@ -59,7 +59,7 @@
 
                 <div class="col-md-3 mb-2">
                     <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-search"></i> Cari
+                        <i class="bi bi-search"></i> Cari
                     </button>
                     <a href="{{ route('admin.expenses.index') }}" class="btn btn-secondary">
                         Reset

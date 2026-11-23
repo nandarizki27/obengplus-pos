@@ -25,7 +25,7 @@
 
             <div class="card-footer">
                 <button type="submit" class="btn btn-primary">
-                    <i class="fas fa-save"></i> Simpan Pengguna
+                    <i class="bi bi-floppy"></i> Simpan Pengguna
                 </button>
 
                 <a href="{{ route('admin.users.index') }}" class="btn btn-secondary">

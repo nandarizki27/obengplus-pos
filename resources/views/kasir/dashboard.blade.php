@@ -11,49 +11,49 @@
 
 <div class="row">
     <div class="col-md-3 col-sm-6">
-        <div class="small-box bg-success">
-            <div class="inner">
-                <h3>Rp {{ number_format($todayRevenue, 0, ',', '.') }}</h3>
-                <p>Penjualan Hari Ini</p>
-            </div>
-            <div class="icon">
-                <i class="fas fa-money-bill-wave"></i>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-md-3 col-sm-6">
-        <div class="small-box bg-info">
-            <div class="inner">
-                <h3>{{ $todayTransactions }}</h3>
-                <p>Transaksi Hari Ini</p>
-            </div>
-            <div class="icon">
-                <i class="fas fa-shopping-cart"></i>
+        <div class="ob-stat ob-stat--success">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-cash-stack"></i></span>
+                <div>
+                    <span class="ob-stat-label">Penjualan Hari Ini</span>
+                    <strong class="ob-stat-value">Rp {{ number_format($todayRevenue, 0, ',', '.') }}</strong>
+                </div>
             </div>
         </div>
     </div>
 
     <div class="col-md-3 col-sm-6">
-        <div class="small-box bg-warning">
-            <div class="inner">
-                <h3>{{ $totalTransactions }}</h3>
-                <p>Total Transaksi Saya</p>
-            </div>
-            <div class="icon">
-                <i class="fas fa-receipt"></i>
+        <div class="ob-stat ob-stat--info">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-cart3"></i></span>
+                <div>
+                    <span class="ob-stat-label">Transaksi Hari Ini</span>
+                    <strong class="ob-stat-value">{{ $todayTransactions }}</strong>
+                </div>
             </div>
         </div>
     </div>
 
     <div class="col-md-3 col-sm-6">
-        <div class="small-box bg-primary">
-            <div class="inner">
-                <h3>{{ $availableProducts }}</h3>
-                <p>Produk Tersedia</p>
+        <div class="ob-stat ob-stat--warn">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-receipt"></i></span>
+                <div>
+                    <span class="ob-stat-label">Total Transaksi Saya</span>
+                    <strong class="ob-stat-value">{{ $totalTransactions }}</strong>
+                </div>
             </div>
-            <div class="icon">
-                <i class="fas fa-box"></i>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+        <div class="ob-stat ob-stat--gold">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-box-seam"></i></span>
+                <div>
+                    <span class="ob-stat-label">Produk Tersedia</span>
+                    <strong class="ob-stat-value">{{ $availableProducts }}</strong>
+                </div>
             </div>
         </div>
     </div>
@@ -62,7 +62,7 @@
 <div class="card">
     <div class="card-header">
         <h3 class="card-title">
-            <i class="fas fa-th-large mr-2"></i> Menu Kasir
+            <i class="bi bi-grid me-2"></i> Menu Kasir
         </h3>
     </div>
 
@@ -70,16 +70,16 @@
         <div class="row">
             <div class="col-md-6 mb-3">
                 <a href="{{ route('kasir.sales.create') }}"
-                   class="btn btn-success btn-lg btn-block py-3">
-                    <i class="fas fa-cash-register mr-2"></i>
+                   class="btn btn-success btn-lg w-100 py-3">
+                    <i class="bi bi-cash-coin me-2"></i>
                     Transaksi Penjualan Baru
                 </a>
             </div>
 
             <div class="col-md-6 mb-3">
                 <a href="{{ route('kasir.sales.index') }}"
-                   class="btn btn-primary btn-lg btn-block py-3">
-                    <i class="fas fa-history mr-2"></i>
+                   class="btn btn-primary btn-lg w-100 py-3">
+                    <i class="bi bi-clock-history me-2"></i>
                     Riwayat Transaksi
                 </a>
             </div>
@@ -90,7 +90,7 @@
 <div class="card">
     <div class="card-header">
         <h3 class="card-title">
-            <i class="fas fa-clock mr-2"></i> Lima Transaksi Terakhir
+            <i class="bi bi-clock me-2"></i> Lima Transaksi Terakhir
         </h3>
     </div>
 

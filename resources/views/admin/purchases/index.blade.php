@@ -20,7 +20,7 @@
             <div class="card-tools">
                 <a href="{{ route('admin.purchases.create') }}"
                    class="btn btn-primary btn-sm">
-                    <i class="fas fa-plus"></i> Buat Pembelian
+                    <i class="bi bi-plus-lg"></i> Buat Pembelian
                 </a>
             </div>
         </div>
@@ -48,15 +48,15 @@
                             <td>Rp {{ number_format($purchase->total, 0, ',', '.') }}</td>
                             <td>
                                 @if($purchase->status === 'received')
-                                    <span class="badge badge-success">Barang Masuk</span>
+                                    <span class="badge text-bg-success">Barang Masuk</span>
                                 @else
-                                    <span class="badge badge-warning">Draft</span>
+                                    <span class="badge text-bg-warning">Draft</span>
                                 @endif
                             </td>
                             <td>
                                 <a href="{{ route('admin.purchases.show', $purchase) }}"
                                    class="btn btn-info btn-sm">
-                                    <i class="fas fa-eye"></i> Detail
+                                    <i class="bi bi-eye"></i> Detail
                                 </a>
                             </td>
                         </tr>

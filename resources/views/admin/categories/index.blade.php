@@ -21,7 +21,7 @@
             <div class="card-tools">
                 <a href="{{ route('admin.categories.create') }}"
                    class="btn btn-primary btn-sm">
-                    <i class="fas fa-plus"></i> Tambah Kategori
+                    <i class="bi bi-plus-lg"></i> Tambah Kategori
                 </a>
             </div>
         </div>
@@ -46,15 +46,15 @@
                             <td>{{ $category->description ?? '-' }}</td>
                             <td>
                                 @if($category->is_active)
-                                    <span class="badge badge-success">Aktif</span>
+                                    <span class="badge text-bg-success">Aktif</span>
                                 @else
-                                    <span class="badge badge-secondary">Nonaktif</span>
+                                    <span class="badge text-bg-secondary">Nonaktif</span>
                                 @endif
                             </td>
                             <td>
                                 <a href="{{ route('admin.categories.edit', $category) }}"
                                    class="btn btn-warning btn-sm">
-                                    <i class="fas fa-edit"></i> Edit
+                                    <i class="bi bi-pencil-square"></i> Edit
                                 </a>
 
                                 <form action="{{ route('admin.categories.destroy', $category) }}"
@@ -65,7 +65,7 @@
                                     @method('DELETE')
 
                                     <button type="submit" class="btn btn-danger btn-sm">
-                                        <i class="fas fa-trash"></i> Hapus
+                                        <i class="bi bi-trash3"></i> Hapus
                                     </button>
                                 </form>
                             </td>

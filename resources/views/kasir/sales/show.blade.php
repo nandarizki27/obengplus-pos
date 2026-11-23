@@ -56,7 +56,7 @@
             <div class="col-md-6">
                 <p><strong>Catatan:</strong> {{ $sale->notes ?: '-' }}</p>
             </div>
-            <div class="col-md-6 text-right">
+            <div class="col-md-6 text-end">
                 <h5>Total: Rp {{ number_format($sale->total, 0, ',', '.') }}</h5>
                 <h5>Dibayar: Rp {{ number_format($sale->paid_amount, 0, ',', '.') }}</h5>
                 <h5>Kembalian: Rp {{ number_format($sale->change_amount, 0, ',', '.') }}</h5>
@@ -70,7 +70,7 @@
         </a>
 
         <button onclick="window.print()" class="btn btn-primary">
-            <i class="fas fa-print"></i> Cetak
+            <i class="bi bi-printer"></i> Cetak
         </button>
     </div>
 </div>

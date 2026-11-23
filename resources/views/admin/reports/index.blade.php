@@ -18,7 +18,7 @@
         <form method="GET" action="{{ route('admin.reports.index') }}">
             <div class="row">
                 <div class="col-md-4">
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label>Tanggal Awal</label>
                         <input type="date"
                             name="start_date"
@@ -29,7 +29,7 @@
                 </div>
 
                 <div class="col-md-4">
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label>Tanggal Akhir</label>
                         <input type="date"
                             name="end_date"
@@ -40,8 +40,8 @@
                 </div>
 
                 <div class="col-md-4 d-flex align-items-end mb-3">
-                    <button type="submit" class="btn btn-primary mr-2">
-                        <i class="fas fa-search"></i> Tampilkan
+                    <button type="submit" class="btn btn-primary me-2">
+                        <i class="bi bi-search"></i> Tampilkan
                     </button>
 
                     <a href="{{ route('admin.reports.index') }}"
@@ -62,49 +62,49 @@
 
 <div class="row">
     <div class="col-lg-3 col-6">
-        <div class="small-box bg-success">
-            <div class="inner">
-                <h3>Rp {{ number_format($totalRevenue, 0, ',', '.') }}</h3>
-                <p>Total Omzet</p>
-            </div>
-            <div class="icon">
-                <i class="fas fa-money-bill-wave"></i>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-lg-3 col-6">
-        <div class="small-box bg-info">
-            <div class="inner">
-                <h3>{{ $totalTransactions }}</h3>
-                <p>Total Transaksi</p>
-            </div>
-            <div class="icon">
-                <i class="fas fa-shopping-cart"></i>
+        <div class="ob-stat ob-stat--success">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-cash-stack"></i></span>
+                <div>
+                    <span class="ob-stat-label">Total Omzet</span>
+                    <strong class="ob-stat-value">Rp {{ number_format($totalRevenue, 0, ',', '.') }}</strong>
+                </div>
             </div>
         </div>
     </div>
 
     <div class="col-lg-3 col-6">
-        <div class="small-box bg-primary">
-            <div class="inner">
-                <h3>Rp {{ number_format($averageTransaction, 0, ',', '.') }}</h3>
-                <p>Rata-rata Transaksi</p>
-            </div>
-            <div class="icon">
-                <i class="fas fa-calculator"></i>
+        <div class="ob-stat ob-stat--info">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-cart3"></i></span>
+                <div>
+                    <span class="ob-stat-label">Total Transaksi</span>
+                    <strong class="ob-stat-value">{{ $totalTransactions }}</strong>
+                </div>
             </div>
         </div>
     </div>
 
     <div class="col-lg-3 col-6">
-        <div class="small-box bg-warning">
-            <div class="inner">
-                <h3>{{ $bestSellingProducts->count() }}</h3>
-                <p>Produk Terjual</p>
+        <div class="ob-stat ob-stat--gold">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-calculator"></i></span>
+                <div>
+                    <span class="ob-stat-label">Rata-rata Transaksi</span>
+                    <strong class="ob-stat-value">Rp {{ number_format($averageTransaction, 0, ',', '.') }}</strong>
+                </div>
             </div>
-            <div class="icon">
-                <i class="fas fa-box"></i>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-6">
+        <div class="ob-stat ob-stat--warn">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-box-seam"></i></span>
+                <div>
+                    <span class="ob-stat-label">Produk Terjual</span>
+                    <strong class="ob-stat-value">{{ $bestSellingProducts->count() }}</strong>
+                </div>
             </div>
         </div>
     </div>

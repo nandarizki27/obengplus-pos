@@ -13,7 +13,7 @@
         <h3 class="card-title">Informasi Transaksi</h3>
         <div class="card-tools">
             <button onclick="window.print()" class="btn btn-success btn-sm">
-                <i class="fas fa-print"></i> Cetak Struk
+                <i class="bi bi-printer"></i> Cetak Struk
             </button>
             <a href="{{ route('admin.sales.index') }}" class="btn btn-secondary btn-sm">
                 Kembali
@@ -71,19 +71,19 @@
                 <table class="table">
                     <tr>
                         <th>Total</th>
-                        <th class="text-right">Rp {{ number_format($sale->total, 0, ',', '.') }}</th>
+                        <th class="text-end">Rp {{ number_format($sale->total, 0, ',', '.') }}</th>
                     </tr>
                     <tr>
                         <td>Pembayaran</td>
-                        <td class="text-right">Rp {{ number_format($sale->paid_amount, 0, ',', '.') }}</td>
+                        <td class="text-end">Rp {{ number_format($sale->paid_amount, 0, ',', '.') }}</td>
                     </tr>
                     <tr>
                         <td>Kembalian</td>
-                        <td class="text-right">Rp {{ number_format($sale->change_amount, 0, ',', '.') }}</td>
+                        <td class="text-end">Rp {{ number_format($sale->change_amount, 0, ',', '.') }}</td>
                     </tr>
                     <tr>
                         <td>Metode</td>
-                        <td class="text-right">{{ strtoupper($sale->payment_method) }}</td>
+                        <td class="text-end">{{ strtoupper($sale->payment_method) }}</td>
                     </tr>
                 </table>
             </div>

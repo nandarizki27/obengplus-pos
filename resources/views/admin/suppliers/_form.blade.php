@@ -1,5 +1,5 @@
 
-<div class="form-group">
+<div class="mb-3">
     <label>Nama Supplier <span class="text-danger">*</span></label>
     <input type="text"
            name="name"
@@ -12,7 +12,7 @@
     @enderror
 </div>
 
-<div class="form-group">
+<div class="mb-3">
     <label>Nama Perusahaan</label>
     <input type="text"
            name="company_name"
@@ -23,7 +23,7 @@
 
 <div class="row">
     <div class="col-md-6">
-        <div class="form-group">
+        <div class="mb-3">
             <label>Nomor Telepon</label>
             <input type="text"
                    name="phone"
@@ -34,7 +34,7 @@
     </div>
 
     <div class="col-md-6">
-        <div class="form-group">
+        <div class="mb-3">
             <label>Email</label>
             <input type="email"
                    name="email"
@@ -45,7 +45,7 @@
     </div>
 </div>
 
-<div class="form-group">
+<div class="mb-3">
     <label>Alamat</label>
     <textarea name="address"
               class="form-control"
@@ -53,7 +53,7 @@
               placeholder="Alamat lengkap supplier">{{ old('address', $supplier->address ?? '') }}</textarea>
 </div>
 
-<div class="form-group">
+<div class="mb-3">
     <label>Catatan</label>
     <textarea name="notes"
               class="form-control"
@@ -61,9 +61,9 @@
               placeholder="Catatan tambahan">{{ old('notes', $supplier->notes ?? '') }}</textarea>
 </div>
 
-<div class="form-group">
+<div class="mb-3">
     <label>Status</label>
-    <select name="is_active" class="form-control" required>
+    <select name="is_active" class="form-select" required>
         <option value="1"
             {{ (string) old('is_active', $supplier->is_active ?? 1) === '1' ? 'selected' : '' }}>
             Aktif
@@ -76,7 +76,7 @@
 </div>
 
 <button type="submit" class="btn btn-primary">
-    <i class="fas fa-save"></i> Simpan Supplier
+    <i class="bi bi-floppy"></i> Simpan Supplier
 </button>
 
 <a href="{{ route('admin.suppliers.index') }}" class="btn btn-secondary">

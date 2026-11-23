@@ -35,7 +35,7 @@
             <h5>{{ $product->sku }}</h5>
 
             <button onclick="window.print()" class="btn btn-primary">
-                <i class="fas fa-print"></i> Cetak Barcode
+                <i class="bi bi-printer"></i> Cetak Barcode
             </button>
 
             <a href="{{ route('admin.products.index') }}"

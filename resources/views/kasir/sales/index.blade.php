@@ -11,7 +11,7 @@
 <div class="card">
     <div class="card-header">
         <a href="{{ route('kasir.sales.create') }}" class="btn btn-success">
-            <i class="fas fa-plus"></i> Transaksi Baru
+            <i class="bi bi-plus-lg"></i> Transaksi Baru
         </a>
     </div>
 

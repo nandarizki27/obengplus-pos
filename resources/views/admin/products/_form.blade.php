@@ -1,6 +1,6 @@
 <div class="row">
     <div class="col-md-6">
-        <div class="form-group">
+        <div class="mb-3">
             <label>Kode SKU <span class="text-danger">*</span></label>
             <input type="text"
                    name="sku"
@@ -15,7 +15,7 @@
     </div>
 
     <div class="col-md-6">
-        <div class="form-group">
+        <div class="mb-3">
             <label>Nama Produk <span class="text-danger">*</span></label>
             <input type="text"
                    name="name"
@@ -32,10 +32,10 @@
 
 <div class="row">
     <div class="col-md-6">
-        <div class="form-group">
+        <div class="mb-3">
             <label>Kategori <span class="text-danger">*</span></label>
             <select name="category_id"
-                    class="form-control @error('category_id') is-invalid @enderror"
+                    class="form-select @error('category_id') is-invalid @enderror"
                     required>
                 <option value="">-- Pilih Kategori --</option>
 
@@ -53,7 +53,7 @@
     </div>
 
     <div class="col-md-6">
-        <div class="form-group">
+        <div class="mb-3">
             <label>Merek</label>
             <input type="text"
                    name="brand"
@@ -64,7 +64,7 @@
     </div>
 </div>
 
-<div class="form-group">
+<div class="mb-3">
     <label>Kesesuaian Kendaraan</label>
     <input type="text"
            name="compatible_vehicle"
@@ -75,11 +75,11 @@
 </div>
 
 <hr>
-<h5 class="font-weight-bold mb-3">Informasi Harga</h5>
+<h5 class="fw-bold mb-3">Informasi Harga</h5>
 
 <div class="row">
     <div class="col-md-6">
-        <div class="form-group">
+        <div class="mb-3">
             <label>Harga Modal (Rp) <span class="text-danger">*</span></label>
             <input type="number"
                    name="purchase_price"
@@ -93,7 +93,7 @@
     </div>
 
     <div class="col-md-6">
-        <div class="form-group">
+        <div class="mb-3">
             <label>Harga Jual (Rp) <span class="text-danger">*</span></label>
             <input type="number"
                    name="selling_price"
@@ -108,11 +108,11 @@
 </div>
 
 <hr>
-<h5 class="font-weight-bold mb-3">Informasi Persediaan</h5>
+<h5 class="fw-bold mb-3">Informasi Persediaan</h5>
 
 <div class="row">
     <div class="col-md-6">
-        <div class="form-group">
+        <div class="mb-3">
             <label>Stok Awal <span class="text-danger">*</span></label>
             <input type="number"
                    name="stock"
@@ -124,7 +124,7 @@
     </div>
 
     <div class="col-md-6">
-        <div class="form-group">
+        <div class="mb-3">
             <label>Minimum Stok <span class="text-danger">*</span></label>
             <input type="number"
                    name="minimum_stock"
@@ -136,7 +136,7 @@
     </div>
 </div>
 
-<div class="form-group">
+<div class="mb-3">
     <label>Deskripsi Produk</label>
     <textarea name="description"
               class="form-control"
@@ -144,9 +144,9 @@
               placeholder="Keterangan tambahan produk">{{ old('description', $product->description ?? '') }}</textarea>
 </div>
 
-<div class="form-group">
+<div class="mb-3">
     <label>Status Produk</label>
-    <select name="is_active" class="form-control" required>
+    <select name="is_active" class="form-select" required>
         <option value="1"
             {{ (string) old('is_active', $product->is_active ?? 1) === '1' ? 'selected' : '' }}>
             Aktif
@@ -160,14 +160,14 @@
 
 
 <hr>
-<h5 class="font-weight-bold mb-3">Foto Produk</h5>
+<h5 class="fw-bold mb-3">Foto Produk</h5>
 
-<div class="form-group">
+<div class="mb-3">
     <label>Upload Foto</label>
 
     <input type="file"
            name="image"
-           class="form-control-file @error('image') is-invalid @enderror"
+           class="form-control @error('image') is-invalid @enderror"
            accept="image/jpeg,image/png,image/webp">
 
     <small class="text-muted">
@@ -180,7 +180,7 @@
 </div>
 
 @if(!empty($product->image))
-    <div class="form-group">
+    <div class="mb-3">
         <label>Foto Saat Ini</label>
         <br>
         <img src="{{ asset('storage/' . $product->image) }}"
@@ -191,7 +191,7 @@
 
 
 <button type="submit" class="btn btn-primary">
-    <i class="fas fa-save"></i> Simpan Produk
+    <i class="bi bi-floppy"></i> Simpan Produk
 </button>
 
 <a href="{{ route('admin.products.index') }}" class="btn btn-secondary">

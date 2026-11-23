@@ -23,6 +23,10 @@ Route::get('/', function () {
         return redirect()->route('admin.dashboard');
     }
 
+    if (auth()->user()->role === 'kasir') {
+        return redirect()->route('kasir.dashboard');
+    }
+
     abort(403, 'Dashboard untuk akun ini belum tersedia.');
 });
 

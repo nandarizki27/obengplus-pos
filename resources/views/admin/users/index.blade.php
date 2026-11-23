@@ -30,7 +30,7 @@
             <h3 class="card-title">Daftar Pengguna</h3>
             <div class="card-tools">
                 <a href="{{ route('admin.users.create') }}" class="btn btn-primary btn-sm">
-                    <i class="fas fa-user-plus"></i> Tambah Pengguna
+                    <i class="bi bi-person-plus"></i> Tambah Pengguna
                 </a>
             </div>
         </div>
@@ -45,7 +45,7 @@
                     </div>
 
                     <div class="col-md-3 mb-2">
-                        <select name="role" class="form-control">
+                        <select name="role" class="form-select">
                             <option value="">Semua Role</option>
                             <option value="admin" {{ request('role') === 'admin' ? 'selected' : '' }}>Admin</option>
                             <option value="kasir" {{ request('role') === 'kasir' ? 'selected' : '' }}>Kasir</option>
@@ -53,7 +53,7 @@
                     </div>
 
                     <div class="col-md-2 mb-2">
-                        <select name="status" class="form-control">
+                        <select name="status" class="form-select">
                             <option value="">Semua Status</option>
                             <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>Aktif</option>
                             <option value="inactive" {{ request('status') === 'inactive' ? 'selected' : '' }}>Nonaktif</option>
@@ -61,8 +61,8 @@
                     </div>
 
                     <div class="col-md-2 mb-2">
-                        <button type="submit" class="btn btn-primary btn-block">
-                            <i class="fas fa-search"></i> Cari
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-search"></i> Cari
                         </button>
                     </div>
                 </div>
@@ -93,22 +93,22 @@
                                 <td>{{ $user->email }}</td>
                                 <td>
                                     @if($user->role === 'admin')
-                                        <span class="badge badge-primary">Admin</span>
+                                        <span class="badge text-bg-primary">Admin</span>
                                     @else
-                                        <span class="badge badge-info">Kasir</span>
+                                        <span class="badge text-bg-info">Kasir</span>
                                     @endif
                                 </td>
                                 <td>
                                     @if($user->is_active)
-                                        <span class="badge badge-success">Aktif</span>
+                                        <span class="badge text-bg-success">Aktif</span>
                                     @else
-                                        <span class="badge badge-danger">Nonaktif</span>
+                                        <span class="badge text-bg-danger">Nonaktif</span>
                                     @endif
                                 </td>
                                 <td>
                                     <a href="{{ route('admin.users.edit', $user) }}"
                                         class="btn btn-warning btn-sm">
-                                        <i class="fas fa-edit"></i> Edit
+                                        <i class="bi bi-pencil-square"></i> Edit
                                     </a>
 
                                     @if($user->id !== auth()->id())
@@ -120,11 +120,11 @@
 
                                             @if($user->is_active)
                                                 <button type="submit" class="btn btn-danger btn-sm">
-                                                    <i class="fas fa-user-slash"></i> Nonaktifkan
+                                                    <i class="bi bi-person-slash"></i> Nonaktifkan
                                                 </button>
                                             @else
                                                 <button type="submit" class="btn btn-success btn-sm">
-                                                    <i class="fas fa-user-check"></i> Aktifkan
+                                                    <i class="bi bi-person-check"></i> Aktifkan
                                                 </button>
                                             @endif
                                         </form>

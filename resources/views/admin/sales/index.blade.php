@@ -11,7 +11,7 @@
 <div class="card">
     <div class="card-header">
         <a href="{{ route('admin.sales.create') }}" class="btn btn-primary">
-            <i class="fas fa-cash-register"></i> Transaksi Baru
+            <i class="bi bi-cash-coin"></i> Transaksi Baru
         </a>
     </div>
 

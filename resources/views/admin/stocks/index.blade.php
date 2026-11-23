@@ -16,49 +16,49 @@
 
 <div class="row">
     <div class="col-lg-3 col-6">
-        <div class="small-box bg-info">
-            <div class="inner">
-                <h3>{{ number_format($totalProducts) }}</h3>
-                <p>Total Jenis Produk Aktif</p>
-            </div>
-            <div class="icon">
-                <i class="fas fa-boxes"></i>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-lg-3 col-6">
-        <div class="small-box bg-primary">
-            <div class="inner">
-                <h3>{{ number_format($totalStock) }}</h3>
-                <p>Total Unit Persediaan</p>
-            </div>
-            <div class="icon">
-                <i class="fas fa-warehouse"></i>
+        <div class="ob-stat ob-stat--info">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-boxes"></i></span>
+                <div>
+                    <span class="ob-stat-label">Total Jenis Produk Aktif</span>
+                    <strong class="ob-stat-value">{{ number_format($totalProducts) }}</strong>
+                </div>
             </div>
         </div>
     </div>
 
     <div class="col-lg-3 col-6">
-        <div class="small-box bg-warning">
-            <div class="inner">
-                <h3>{{ number_format($lowStockCount) }}</h3>
-                <p>Produk Stok Menipis</p>
-            </div>
-            <div class="icon">
-                <i class="fas fa-exclamation-triangle"></i>
+        <div class="ob-stat ob-stat--gold">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-boxes"></i></span>
+                <div>
+                    <span class="ob-stat-label">Total Unit Persediaan</span>
+                    <strong class="ob-stat-value">{{ number_format($totalStock) }}</strong>
+                </div>
             </div>
         </div>
     </div>
 
     <div class="col-lg-3 col-6">
-        <div class="small-box bg-danger">
-            <div class="inner">
-                <h3>{{ number_format($emptyStockCount) }}</h3>
-                <p>Produk Stok Habis</p>
+        <div class="ob-stat ob-stat--warn">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-exclamation-triangle"></i></span>
+                <div>
+                    <span class="ob-stat-label">Produk Stok Menipis</span>
+                    <strong class="ob-stat-value">{{ number_format($lowStockCount) }}</strong>
+                </div>
             </div>
-            <div class="icon">
-                <i class="fas fa-times-circle"></i>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-6">
+        <div class="ob-stat ob-stat--danger">
+            <div class="ob-stat-main">
+                <span class="ob-stat-icon"><i class="bi bi-x-circle"></i></span>
+                <div>
+                    <span class="ob-stat-label">Produk Stok Habis</span>
+                    <strong class="ob-stat-value">{{ number_format($emptyStockCount) }}</strong>
+                </div>
             </div>
         </div>
     </div>
@@ -69,7 +69,7 @@
         <h3 class="card-title">Daftar Persediaan Produk</h3>
         <div class="card-tools">
             <a href="{{ route('admin.stocks.create') }}" class="btn btn-primary btn-sm">
-                <i class="fas fa-plus"></i> Penyesuaian Stok
+                <i class="bi bi-plus-lg"></i> Penyesuaian Stok
             </a>
     </div>
 
@@ -85,7 +85,7 @@
                 </div>
 
                 <div class="col-md-4 mb-2">
-                    <select name="stock_status" class="form-control">
+                    <select name="stock_status" class="form-select">
                         <option value="">Semua Kondisi Stok</option>
                         <option value="safe" {{ request('stock_status') == 'safe' ? 'selected' : '' }}>
                             Stok Aman
@@ -101,7 +101,7 @@
 
                 <div class="col-md-3 mb-2">
                     <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-search"></i> Cari
+                        <i class="bi bi-search"></i> Cari
                     </button>
 
                     <a href="{{ route('admin.stocks.index') }}" class="btn btn-secondary">
@@ -142,11 +142,11 @@
                             <td>Rp {{ number_format($product->selling_price, 0, ',', '.') }}</td>
                             <td>
                                 @if($product->stock <= 0)
-                                    <span class="badge badge-danger">Habis</span>
+                                    <span class="badge text-bg-danger">Habis</span>
                                 @elseif($product->stock <= $product->minimum_stock)
-                                    <span class="badge badge-warning">Menipis</span>
+                                    <span class="badge text-bg-warning">Menipis</span>
                                 @else
-                                    <span class="badge badge-success">Aman</span>
+                                    <span class="badge text-bg-success">Aman</span>
                                 @endif
                             </td>
                         </tr>
@@ -194,9 +194,9 @@
                         <td>{{ $movement->product->name }}</td>
                         <td>
                             @if($movement->type === 'masuk')
-                                <span class="badge badge-success">Masuk</span>
+                                <span class="badge text-bg-success">Masuk</span>
                             @else
-                                <span class="badge badge-danger">Keluar</span>
+                                <span class="badge text-bg-danger">Keluar</span>
                             @endif
                         </td>
                         <td>{{ $movement->quantity }}</td>

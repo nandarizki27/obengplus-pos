@@ -1,4 +1,4 @@
-<div class="form-group">
+<div class="mb-3">
     <label>Nama Kategori <span class="text-danger">*</span></label>
 
     <input type="text"
@@ -13,7 +13,7 @@
     @enderror
 </div>
 
-<div class="form-group">
+<div class="mb-3">
     <label>Deskripsi</label>
 
     <textarea name="description"
@@ -22,10 +22,10 @@
             placeholder="Deskripsi kategori">{{ old('description', $category->description ?? '') }}</textarea>
 </div>
 
-<div class="form-group">
+<div class="mb-3">
     <label>Status Kategori</label>
 
-    <select name="is_active" class="form-control" required>
+    <select name="is_active" class="form-select" required>
         <option value="1"
             {{ (string) old('is_active', $category->is_active ?? 1) === '1' ? 'selected' : '' }}>
             Aktif
@@ -39,7 +39,7 @@
 </div>
 
 <button type="submit" class="btn btn-primary">
-    <i class="fas fa-save"></i> Simpan
+    <i class="bi bi-floppy"></i> Simpan
 </button>
 
 <a href="{{ route('admin.categories.index') }}" class="btn btn-secondary">
