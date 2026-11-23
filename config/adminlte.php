@@ -778,33 +778,33 @@ return [
         'icon' => 'fas fa-tachometer-alt',
         'can' => 'admin-access',
     ],
-    [
-        'text' => 'Master Data',
-        'icon' => 'fas fa-database',
-        'can' => 'admin-access',
-        'submenu' => [
-            [
-                'text' => 'Kategori',
-                'route' => 'admin.categories.index',
-                'icon' => 'fas fa-tags',
-            ],
-            [
-                'text' => 'Produk',
-                'route' => 'admin.products.index',
-                'icon' => 'fas fa-box',
-            ],
-            [
-                'text' => 'Supplier',
-                'route' => 'admin.suppliers.index',
-                'icon' => 'fas fa-truck',
-            ],
-            [
-                'text' => 'Pelanggan',
-                'route' => 'admin.customers.index',
-                'icon' => 'fas fa-users',
-            ],
+    
+[
+    'text' => 'Master Data',
+    'icon' => 'bi bi-database',
+    'can' => 'admin-access',
+    'submenu' => [
+        [
+            'text' => 'Kategori',
+            'route' => 'admin.categories.index',
+            'icon' => 'bi bi-tags',
+            'icon_color' => 'success',
+        ],
+        [
+            'text' => 'Produk',
+            'route' => 'admin.products.index',
+            'icon' => 'bi bi-box-seam',
+            'icon_color' => 'info',
+        ],
+        [
+            'text' => 'Supplier',
+            'route' => 'admin.suppliers.index',
+            'icon' => 'bi bi-truck',
+            'icon_color' => 'warning',
         ],
     ],
+],
+
     [
         'text' => 'Persediaan',
         'route' => 'admin.stocks.index',
