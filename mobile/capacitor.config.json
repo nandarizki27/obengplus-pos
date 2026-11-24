@@ -1,0 +1,7 @@
+{
+  "appId": "id.obengplus.pos",
+  "appName": "Obeng Plus",
+  "webDir": "www",
+  "android": { "allowMixedContent": true },
+  "server": { "androidScheme": "https", "cleartext": true, "allowNavigation": ["*"] }
+}

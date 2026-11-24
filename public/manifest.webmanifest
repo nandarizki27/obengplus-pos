@@ -1,0 +1,12 @@
+{
+  "name": "Obeng Plus POS",
+  "short_name": "ObengPlus",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f2ec",
+  "theme_color": "#1f2328",
+  "icons": [
+    { "src": "/images/obengplus-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

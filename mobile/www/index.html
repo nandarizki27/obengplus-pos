@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obeng Plus</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1f2328;font-family:system-ui,sans-serif;color:#1f2328}
+.c{background:#f5f2ec;border-radius:14px;padding:28px;width:min(92vw,380px)}
+h1{margin:0 0 4px;font-size:22px}p{color:#666;font-size:14px;margin:0 0 18px}
+input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #c9c2b4;border-radius:8px;font-size:16px}
+button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:8px;background:#b8893a;color:#fff;font-size:16px;font-weight:600}
+#e{color:#b3261e;font-size:13px;margin-top:8px;min-height:16px}
+</style></head><body><div class="c">
+<h1>Obeng Plus</h1><p>Masukkan alamat server toko, mis. <b>https://pos.tokoanda.com</b> atau <b>http://192.168.1.10:8000</b></p>
+<input id="u" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
+<div id="e"></div><button id="b">Hubungkan</button></div>
+<script>
+var K='obp.serverUrl',u=document.getElementById('u'),e=document.getElementById('e');
+function go(v){location.replace(v.replace(/\/+$/,'')+'/login')}
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+var reset=location.hash==='#ubah';
+if(s&&!reset){go(s)}else{u.value=s||''}
+document.getElementById('b').onclick=function(){
+  var v=u.value.trim();if(!/^https?:\/\/.+/i.test(v)){e.textContent='Alamat harus diawali http:// atau https://';return}
+  e.textContent='Memeriksa...';
+  fetch(v.replace(/\/+$/,'')+'/login',{mode:'no-cors'}).then(function(){try{localStorage.setItem(K,v)}catch(x){}go(v)})
+  .catch(function(){e.textContent='Server tidak terjangkau. Periksa alamat & koneksi.'});
+};
+</script></body></html>

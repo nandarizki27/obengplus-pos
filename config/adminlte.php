@@ -918,6 +918,11 @@ return [
                     'asset' => true,
                     'location' => 'js/rupiah-input.js?v=' . (@filemtime(public_path('js/rupiah-input.js')) ?: 1),
                 ],
+                [
+                    'type' => 'js',
+                    'asset' => true,
+                    'location' => 'js/native-bridge.js?v=' . (@filemtime(public_path('js/native-bridge.js')) ?: 1),
+                ],
             ],
         ],
         'Datatables' => [
