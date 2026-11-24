@@ -17,8 +17,8 @@
             <div class="card-body">
                 <input type="text" id="searchProduct" class="form-control mb-3" placeholder="Cari nama produk atau SKU...">
 
-                <div class="table-responsive">
-                    <table class="table table-bordered table-hover">
+                <div class="table-responsive pos-products-wrap">
+                    <table class="table table-bordered table-hover no-stack pos-products">
                         <thead>
                             <tr>
                                 <th>Produk</th>
@@ -66,7 +66,7 @@
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table class="table table-bordered">
+                        <table class="table table-bordered no-stack pos-cart">
                             <thead>
                                 <tr>
                                     <th>Produk</th>
