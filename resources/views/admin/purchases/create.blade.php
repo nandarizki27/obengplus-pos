@@ -111,11 +111,11 @@
                                            required>
                                 </td>
                                 <td>
-                                    <input type="number"
+                                    <input type="text"
+                                           inputmode="numeric"
+                                           autocomplete="off"
                                            name="unit_price[]"
-                                           class="form-control unit-price"
-                                           min="0"
-                                           step="0.01"
+                                           class="form-control unit-price rupiah-input"
                                            value="0"
                                            required>
                                 </td>
@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         tbody.querySelectorAll('tr').forEach(row => {
             const quantity = Number(row.querySelector('.quantity').value) || 0;
-            const price = Number(row.querySelector('.unit-price').value) || 0;
+            const price = rupiahToNumber(row.querySelector('.unit-price'));
             const subtotal = quantity * price;
 
             row.querySelector('.subtotal').value =
@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const selected = this.options[this.selectedIndex];
             const price = selected.dataset.price || 0;
 
-            row.querySelector('.unit-price').value = price;
+            rupiahSet(row.querySelector('.unit-price'), price);
             calculateTotal();
         });
 

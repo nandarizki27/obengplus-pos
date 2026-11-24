@@ -81,11 +81,11 @@
     <div class="col-md-6">
         <div class="mb-3">
             <label>Harga Modal (Rp) <span class="text-danger">*</span></label>
-            <input type="number"
+            <input type="text"
+                   inputmode="numeric"
+                   autocomplete="off"
                    name="purchase_price"
-                   class="form-control"
-                   min="0"
-                   step="0.01"
+                   class="form-control rupiah-input"
                    value="{{ old('purchase_price', $product->purchase_price ?? '') }}"
                    placeholder="Contoh: 150000"
                    required>
@@ -95,11 +95,11 @@
     <div class="col-md-6">
         <div class="mb-3">
             <label>Harga Jual (Rp) <span class="text-danger">*</span></label>
-            <input type="number"
+            <input type="text"
+                   inputmode="numeric"
+                   autocomplete="off"
                    name="selling_price"
-                   class="form-control"
-                   min="0"
-                   step="0.01"
+                   class="form-control rupiah-input"
                    value="{{ old('selling_price', $product->selling_price ?? '') }}"
                    placeholder="Contoh: 200000"
                    required>

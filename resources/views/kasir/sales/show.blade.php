@@ -14,14 +14,18 @@
     </div>
 
     <div class="card-body">
+        <div class="d-none d-print-block text-center mb-3">
+            <h2 class="mb-0"><strong>OBENGPLUS</strong></h2>
+            <p class="mb-0">Struk Penjualan</p>
+        </div>
+
         <div class="row mb-3">
             <div class="col-md-6">
                 <p><strong>Kasir:</strong> {{ $sale->user->name }}</p>
-                <p><strong>Tanggal:</strong> {{ $sale->sale_date }}</p>
+                <p><strong>Tanggal:</strong> {{ $sale->sale_date->format('d/m/Y H:i') }}</p>
             </div>
             <div class="col-md-6">
                 <p><strong>Metode Pembayaran:</strong> {{ strtoupper($sale->payment_method) }}</p>
-                <p><strong>Invoice:</strong> {{ $sale->invoice_number }}</p>
             </div>
         </div>
 
@@ -64,7 +68,7 @@
         </div>
     </div>
 
-    <div class="card-footer">
+    <div class="card-footer no-print">
         <a href="{{ route('kasir.sales.index') }}" class="btn btn-secondary">
             Kembali
         </a>

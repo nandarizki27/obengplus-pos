@@ -97,7 +97,7 @@
                     
 <div class="mb-3 mt-3">
     <label>Jumlah Pembayaran</label>
-    <input type="number" name="paid_amount" id="paidAmount" class="form-control" min="0" required>
+    <input type="text" inputmode="numeric" autocomplete="off" name="paid_amount" id="paidAmount" class="form-control rupiah-input" placeholder="0" required>
 
     <div class="row mt-2">
         <div class="col-6 mb-2">
@@ -250,7 +250,7 @@
 
     function updateChange() {
         const total = Number(document.getElementById('totalInput').value || 0);
-        const paid = Number(document.getElementById('paidAmount').value || 0);
+        const paid = rupiahToNumber(document.getElementById('paidAmount'));
         const change = paid - total;
 
         document.getElementById('changeAmount').textContent = rupiah(Math.max(0, change));
@@ -300,12 +300,12 @@ document.querySelectorAll('.payment-option').forEach(button => {
         const paidInput = document.getElementById('paidAmount');
 
         if (this.dataset.value === 'exact') {
-            paidInput.value = total;
+            rupiahSet(paidInput, total);
         } else {
             const nominal = Number(this.dataset.value);
-            const currentPaid = Number(paidInput.value || 0);
+            const currentPaid = rupiahToNumber(paidInput);
 
-            paidInput.value = currentPaid + nominal;
+            rupiahSet(paidInput, currentPaid + nominal);
         }
 
         updateChange();

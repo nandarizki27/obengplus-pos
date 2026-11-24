@@ -730,3 +730,30 @@ input[type="file"]::file-selector-button:hover { background: #ece8de; border-col
   border-radius: calc(var(--ob-radius) - 1px) calc(var(--ob-radius) - 1px) 0 0;
 }
 .card-header.bg-primary .card-title, .card-header.bg-dark .card-title { color: var(--ob-gold-light); }
+
+/* ===== CETAK STRUK / HALAMAN ===== */
+@media print {
+  @page { margin: 0; }            /* margin 0 = header/footer browser (tanggal, judul, URL) tidak ikut tercetak */
+
+  html, body, .app-wrapper, .app-main { background: #fff !important; }
+  body { color: #000 !important; font-size: 12pt; }
+
+  /* sembunyikan elemen antarmuka */
+  .app-sidebar, .app-header, .app-footer, .app-content-header,
+  .sidebar-overlay, .no-print, .card-footer { display: none !important; }
+
+  /* ganti margin halaman dengan padding konten */
+  .app-main { margin: 0 !important; padding: 12mm !important; }
+  .app-content { padding: 0 !important; }
+
+  /* hilangkan "(http://...)" otomatis di belakang tautan */
+  a[href]::after { content: none !important; }
+
+  .card { border: 0 !important; box-shadow: none !important; border-radius: 0 !important; margin: 0 !important; }
+  .card-header { padding-left: 0; padding-right: 0; border-bottom: 2px solid #000 !important; }
+  .card-body { padding: 1rem 0 !important; }
+
+  .table > thead > tr > th { background: #fff !important; color: #000 !important; border-bottom: 1px solid #000 !important; }
+  .table > :not(caption) > * > * { border-color: #bbb !important; }
+  tr, .card { break-inside: avoid; }
+}

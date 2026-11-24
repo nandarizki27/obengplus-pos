@@ -26,9 +26,8 @@
 
 <div class="mb-3">
     <label>Nominal Pengeluaran (Rp)</label>
-    <input type="number" name="amount" class="form-control"
-        value="{{ old('amount', $expense->amount ?? '') }}"
-        min="1" step="1" required>
+    <input type="text" inputmode="numeric" autocomplete="off" name="amount" class="form-control rupiah-input"
+        value="{{ old('amount', $expense->amount ?? '') }}" required>
     @error('amount')
         <small class="text-danger">{{ $message }}</small>
     @enderror

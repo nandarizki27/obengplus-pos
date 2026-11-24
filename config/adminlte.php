@@ -913,6 +913,11 @@ return [
                     'asset' => true,
                     'location' => 'css/obengplus.css?v=' . (@filemtime(public_path('css/obengplus.css')) ?: 1),
                 ],
+                [
+                    'type' => 'js',
+                    'asset' => true,
+                    'location' => 'js/rupiah-input.js?v=' . (@filemtime(public_path('js/rupiah-input.js')) ?: 1),
+                ],
             ],
         ],
         'Datatables' => [

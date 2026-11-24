@@ -9,7 +9,7 @@
 
 @section('content')
 <div class="card">
-    <div class="card-header">
+    <div class="card-header no-print">
         <h3 class="card-title">Informasi Transaksi</h3>
         <div class="card-tools">
             <button onclick="window.print()" class="btn btn-success btn-sm">
@@ -103,29 +103,3 @@
 </div>
 @stop
 
-@section('css')
-<style>
-@media print {
-    body * {
-        visibility: hidden;
-    }
-
-    #receipt, #receipt * {
-        visibility: visible;
-    }
-
-    #receipt {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        color: black;
-    }
-
-    .card {
-        border: none !important;
-        box-shadow: none !important;
-    }
-}
-</style>
-@stop
