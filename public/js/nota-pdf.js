@@ -1,7 +1,7 @@
 /* Nota Obeng Plus: dibuat sebagai PDF (jsPDF) meniru nota kertas toko, ukuran A5. */
 (function () {
   'use strict';
-  var ROWS = 16, M = 8, W = 148, H = 210;
+  var ROWS = 16, M = 8, W = 148, H_FULL = 210, SIGN_H = 21;
   var X = { qty: M, name: 20, price: 84, amt: 110, end: W - M };
 
   function money(n) { return Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
@@ -26,7 +26,8 @@
     return text + '…';
   }
 
-  function page(doc, cfg, d, logo, items, last, pageNo, pages) {
+  function page(doc, cfg, d, logo, items, last, pageNo, pages, sign) {
+    var H = sign ? H_FULL : H_FULL - SIGN_H;
     var gray = 90, ink = 20;
     doc.setTextColor(ink); doc.setDrawColor(ink);
 
@@ -109,13 +110,15 @@
     doc.text(doc.splitTextToSize(cfg.notice, 68), M + 38, bottom + 5.4, { align: 'center', lineHeightFactor: 1.25 });
     doc.setTextColor(ink);
 
-    // tanda tangan
+    // tanda tangan (hanya untuk cetak kertas)
+    if (sign) {
     var sy = bottom + bh * 2 + 6;
     doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5);
     doc.text('Tanda Terima,', M, sy); doc.text('Hormat Kami,', 62, sy);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
     doc.text('(', M, sy + 15); doc.text(')', M + 38, sy + 15); doc.line(M + 3, sy + 15, M + 36, sy + 15);
     doc.text('(', 62, sy + 15); doc.text(')', 62 + 38, sy + 15); doc.line(62 + 3, sy + 15, 62 + 36, sy + 15);
+    }
 
     // rekening & footer
     var by = H - 17, bw = (W - 2 * M - 12) / 2;
@@ -130,14 +133,15 @@
     doc.setTextColor(ink);
   }
 
-  function build(cfg, d) {
+  function build(cfg, d, sign) {
     return loadLogo(cfg.logo).then(function (logo) {
       var J = window.jspdf.jsPDF;
+      var H = sign ? H_FULL : H_FULL - SIGN_H;
       var doc = new J({ unit: 'mm', format: [W, H], orientation: 'portrait' });
       var pages = Math.max(1, Math.ceil(d.items.length / ROWS));
       for (var p = 0; p < pages; p++) {
         if (p > 0) doc.addPage([W, H]);
-        page(doc, cfg, d, logo, d.items.slice(p * ROWS, (p + 1) * ROWS), p === pages - 1, p + 1, pages);
+        page(doc, cfg, d, logo, d.items.slice(p * ROWS, (p + 1) * ROWS), p === pages - 1, p + 1, pages, sign);
       }
       return doc;
     });
@@ -165,9 +169,9 @@
     document.querySelectorAll('[data-nota]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var act = btn.dataset.nota, w = null;
-        if (act === 'print') w = window.open('', '_blank');
+        if (act === 'print' || (act === 'whatsapp' && phoneWa(d.phone))) w = window.open('', '_blank');
         busy(btn, true);
-        build(cfg, d).then(function (doc) {
+        build(cfg, d, act === 'print').then(function (doc) {
           if (act === 'download') { doc.save(fname); return; }
           if (act === 'print') {
             var url = doc.output('bloburl');
@@ -177,13 +181,15 @@
           // WhatsApp
           var blob = doc.output('blob'), file = new File([blob], fname, { type: 'application/pdf' });
           var text = 'Terima kasih telah berbelanja di ' + cfg.name + '. Berikut nota ' + d.no + ' (total Rp ' + money(d.total) + ').';
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          var to = phoneWa(d.phone);
+          if (!to && navigator.canShare && navigator.canShare({ files: [file] })) {
             return navigator.share({ files: [file], text: text, title: fname }).catch(function (e) { if (e && e.name !== 'AbortError') throw e; });
           }
+          // Ada nomor pelanggan: PDF disimpan, lalu chat pelanggan langsung terbuka
           doc.save(fname);
-          var to = phoneWa(d.phone);
-          window.open('https://wa.me/' + to + '?text=' + encodeURIComponent(text), '_blank');
-          toast('PDF terunduh. Lampirkan file ' + fname + ' di chat WhatsApp yang terbuka.');
+          var wa = 'https://wa.me/' + to + '?text=' + encodeURIComponent(text);
+          if (w) w.location.href = wa; else window.open(wa, '_blank');
+          toast('PDF tersimpan. Di chat WhatsApp, ketuk lampiran (+) lalu pilih file ' + fname + '.');
         }).catch(function (e) { toast('Gagal membuat nota: ' + (e && e.message ? e.message : e)); })
           .then(function () { busy(btn, false); });
       });
