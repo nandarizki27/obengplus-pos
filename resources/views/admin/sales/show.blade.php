@@ -8,6 +8,13 @@
 @stop
 
 @section('content')
+<div class="card no-print">
+    <div class="card-body">
+        <div class="mb-2 text-muted small">Nota resmi toko (A5) &mdash; cetak, kirim ke WhatsApp pelanggan sebagai PDF, atau unduh.</div>
+        @include('admin.sales._nota_actions')
+    </div>
+</div>
+
 <div class="card">
     <div class="card-header no-print">
         <h3 class="card-title">Informasi Transaksi</h3>
@@ -41,6 +48,12 @@
                 <td>Kasir</td>
                 <td>: {{ $sale->user->name }}</td>
             </tr>
+            @if($sale->customer_name || $sale->customer_phone)
+            <tr>
+                <td>Pelanggan</td>
+                <td>: {{ $sale->customer_name ?: '-' }} {{ $sale->customer_phone ? '(' . $sale->customer_phone . ')' : '' }}</td>
+            </tr>
+            @endif
         </table>
 
         <hr>
@@ -69,6 +82,12 @@
         <div class="row justify-content-end">
             <div class="col-md-5">
                 <table class="table">
+                    @if($sale->discount > 0)
+                    <tr>
+                        <td>Diskon</td>
+                        <td class="text-end">- Rp {{ number_format($sale->discount, 0, ',', '.') }}</td>
+                    </tr>
+                    @endif
                     <tr>
                         <th>Total</th>
                         <th class="text-end">Rp {{ number_format($sale->total, 0, ',', '.') }}</th>

@@ -7,6 +7,12 @@
 @stop
 
 @section('content')
+<div class="card no-print">
+    <div class="card-body">
+        <div class="mb-2 text-muted small">Nota resmi toko (A5) &mdash; cetak, kirim ke WhatsApp pelanggan sebagai PDF, atau unduh.</div>
+        @include('admin.sales._nota_actions')
+    </div>
+</div>
 
 <div class="card">
     <div class="card-header">
@@ -26,6 +32,9 @@
             </div>
             <div class="col-md-6">
                 <p><strong>Metode Pembayaran:</strong> {{ strtoupper($sale->payment_method) }}</p>
+                @if($sale->customer_name || $sale->customer_phone)
+                    <p><strong>Pelanggan:</strong> {{ $sale->customer_name ?: '-' }} {{ $sale->customer_phone ? '(' . $sale->customer_phone . ')' : '' }}</p>
+                @endif
             </div>
         </div>
 
@@ -61,6 +70,9 @@
                 <p><strong>Catatan:</strong> {{ $sale->notes ?: '-' }}</p>
             </div>
             <div class="col-md-6 text-end">
+                @if($sale->discount > 0)
+                    <h5>Diskon: Rp {{ number_format($sale->discount, 0, ',', '.') }}</h5>
+                @endif
                 <h5>Total: Rp {{ number_format($sale->total, 0, ',', '.') }}</h5>
                 <h5>Dibayar: Rp {{ number_format($sale->paid_amount, 0, ',', '.') }}</h5>
                 <h5>Kembalian: Rp {{ number_format($sale->change_amount, 0, ',', '.') }}</h5>

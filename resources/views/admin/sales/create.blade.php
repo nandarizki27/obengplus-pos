@@ -87,6 +87,28 @@
 
                     <hr>
 
+                    <div class="row g-2 mb-3">
+                        <div class="col-12">
+                            <label>Kepada (Opsional)</label>
+                            <input type="text" name="customer_name" class="form-control" maxlength="100" placeholder="Nama pelanggan">
+                        </div>
+                        <div class="col-12">
+                            <label>No. HP / WhatsApp (Opsional)</label>
+                            <input type="tel" name="customer_phone" id="customerPhone" class="form-control" inputmode="tel" maxlength="30" placeholder="08xxxxxxxxxx">
+                            @error('customer_phone')<small class="text-danger">{{ $message }}</small>@enderror
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <span>Subtotal</span>
+                        <span id="subtotalText">Rp 0</span>
+                    </div>
+                    <div class="mb-2 mt-2">
+                        <label>Diskon (Opsional)</label>
+                        <input type="text" inputmode="numeric" autocomplete="off" name="discount" id="discountInput" class="form-control rupiah-input" placeholder="0">
+                        @error('discount')<small class="text-danger">{{ $message }}</small>@enderror
+                    </div>
+
                     <div class="d-flex justify-content-between">
                         <h4>Total</h4>
                         <h4 id="grandTotal">Rp 0</h4>
@@ -243,8 +265,12 @@
             cartItems.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Belum ada produk</td></tr>';
         }
 
-        document.getElementById('grandTotal').textContent = rupiah(total);
-        document.getElementById('totalInput').value = total;
+        const discount = Math.min(rupiahToNumber(document.getElementById('discountInput')), total);
+        const net = total - discount;
+
+        document.getElementById('subtotalText').textContent = rupiah(total);
+        document.getElementById('grandTotal').textContent = rupiah(net);
+        document.getElementById('totalInput').value = net;
         updateChange();
     }
 
@@ -293,6 +319,7 @@
     });
 
     document.getElementById('paidAmount').addEventListener('input', updateChange);
+    document.getElementById('discountInput').addEventListener('input', renderCart);
 
 document.querySelectorAll('.payment-option').forEach(button => {
     button.addEventListener('click', function () {

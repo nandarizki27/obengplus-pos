@@ -923,6 +923,11 @@ return [
                     'asset' => true,
                     'location' => 'js/mobile-table.js?v=' . (@filemtime(public_path('js/mobile-table.js')) ?: 1),
                 ],
+                [
+                    'type' => 'js',
+                    'asset' => true,
+                    'location' => 'js/date-picker.js?v=' . (@filemtime(public_path('js/date-picker.js')) ?: 1),
+                ],
             ],
         ],
         'Datatables' => [

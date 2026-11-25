@@ -17,6 +17,9 @@ class Sale extends Model
         'payment_method',
         'sale_date',
         'notes',
+        'customer_name',
+        'customer_phone',
+        'discount',
     ];
 
     protected function casts(): array
@@ -25,6 +28,7 @@ class Sale extends Model
             'total' => 'decimal:2',
             'paid_amount' => 'decimal:2',
             'change_amount' => 'decimal:2',
+            'discount' => 'decimal:2',
             'sale_date' => 'datetime',
         ];
     }

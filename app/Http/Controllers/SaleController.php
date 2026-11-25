@@ -48,6 +48,9 @@ class SaleController extends Controller
             'paid_amount' => ['required', 'numeric', 'min:0'],
             'payment_method' => ['required', 'in:cash,transfer,qris'],
             'notes' => ['nullable', 'string'],
+            'customer_name' => ['nullable', 'string', 'max:100'],
+            'customer_phone' => ['nullable', 'string', 'max:30', 'regex:/^[0-9+\s\-]*$/'],
+            'discount' => ['nullable', 'numeric', 'min:0'],
         ]);
 
         if (count($validated['product_id']) !== count($validated['quantity'])) {
@@ -94,6 +97,16 @@ class SaleController extends Controller
                 $total += $subtotal;
             }
 
+            $discount = (float) ($validated['discount'] ?? 0);
+
+            if ($discount > $total) {
+                throw ValidationException::withMessages([
+                    'discount' => 'Diskon tidak boleh melebihi total belanja.',
+                ]);
+            }
+
+            $total -= $discount;
+
             $paidAmount = (float) $validated['paid_amount'];
 
             if ($paidAmount < $total) {
@@ -111,6 +124,9 @@ class SaleController extends Controller
                 'payment_method' => $validated['payment_method'],
                 'sale_date' => now(),
                 'notes' => $validated['notes'] ?? null,
+                'customer_name' => $validated['customer_name'] ?? null,
+                'customer_phone' => $validated['customer_phone'] ?? null,
+                'discount' => $discount,
             ]);
 
             foreach ($items as $item) {
