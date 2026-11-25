@@ -169,7 +169,7 @@
     document.querySelectorAll('[data-nota]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var act = btn.dataset.nota, w = null;
-        if (act === 'print' || (act === 'whatsapp' && phoneWa(d.phone))) w = window.open('', '_blank');
+        if (act === 'print') w = window.open('', '_blank');
         busy(btn, true);
         build(cfg, d, act === 'print').then(function (doc) {
           if (act === 'download') { doc.save(fname); return; }
@@ -181,15 +181,13 @@
           // WhatsApp
           var blob = doc.output('blob'), file = new File([blob], fname, { type: 'application/pdf' });
           var text = 'Terima kasih telah berbelanja di ' + cfg.name + '. Berikut nota ' + d.no + ' (total Rp ' + money(d.total) + ').';
-          var to = phoneWa(d.phone);
-          if (!to && navigator.canShare && navigator.canShare({ files: [file] })) {
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
             return navigator.share({ files: [file], text: text, title: fname }).catch(function (e) { if (e && e.name !== 'AbortError') throw e; });
           }
-          // Ada nomor pelanggan: PDF disimpan, lalu chat pelanggan langsung terbuka
           doc.save(fname);
-          var wa = 'https://wa.me/' + to + '?text=' + encodeURIComponent(text);
-          if (w) w.location.href = wa; else window.open(wa, '_blank');
-          toast('PDF tersimpan. Di chat WhatsApp, ketuk lampiran (+) lalu pilih file ' + fname + '.');
+          var to = phoneWa(d.phone);
+          window.open('https://wa.me/' + to + '?text=' + encodeURIComponent(text), '_blank');
+          toast('PDF terunduh. Lampirkan file ' + fname + ' di chat WhatsApp yang terbuka.');
         }).catch(function (e) { toast('Gagal membuat nota: ' + (e && e.message ? e.message : e)); })
           .then(function () { busy(btn, false); });
       });
