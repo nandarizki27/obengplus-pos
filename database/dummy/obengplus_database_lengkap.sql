@@ -1,6 +1,310 @@
--- Data dummy Obeng Plus POS (dibuat dari DummyDataSeeder)
--- Jalankan SETELAH migrasi: php artisan migrate
--- Login demo: admin@obengplus.test / kasir1@obengplus.test (password: password)
+-- ============================================================
+-- Obeng Plus POS: struktur database + data dummy (siap impor)
+-- Cocok untuk MySQL 5.7+/8 dan MariaDB 10.3+ (phpMyAdmin/XAMPP).
+-- Buat database kosong (mis. obengplus), pilih database itu, lalu Import file ini.
+-- Login demo (password semua: password):
+--   admin@obengplus.test, kasir1@obengplus.test, kasir2@obengplus.test
+-- ============================================================
+
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS=0;
+SET SQL_MODE='NO_AUTO_VALUE_ON_ZERO';
+SET time_zone='+00:00';
+
+DROP TABLE IF EXISTS `migrations`;
+CREATE TABLE `migrations` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT
+  ,`migration` varchar(255) NOT NULL
+  ,`batch` int NOT NULL
+  ,PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+DROP TABLE IF EXISTS `users`;
+CREATE TABLE `users` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT
+  ,`name` varchar(255) NOT NULL
+  ,`email` varchar(255) NOT NULL
+  ,`role` varchar(255) NOT NULL DEFAULT 'kasir'
+  ,`is_active` tinyint(1) NOT NULL DEFAULT 1
+  ,`email_verified_at` timestamp NULL DEFAULT NULL
+  ,`password` varchar(255) NOT NULL
+  ,`remember_token` varchar(100) DEFAULT NULL
+  ,`created_at` timestamp NULL DEFAULT NULL
+  ,`updated_at` timestamp NULL DEFAULT NULL
+  ,PRIMARY KEY (`id`)
+  ,UNIQUE KEY `users_email_unique` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+DROP TABLE IF EXISTS `password_reset_tokens`;
+CREATE TABLE `password_reset_tokens` (
+  `email` varchar(255) NOT NULL
+  ,`token` varchar(255) NOT NULL
+  ,`created_at` timestamp NULL DEFAULT NULL
+  ,PRIMARY KEY (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+DROP TABLE IF EXISTS `sessions`;
+CREATE TABLE `sessions` (
+  `id` varchar(255) NOT NULL
+  ,`user_id` bigint unsigned DEFAULT NULL
+  ,`ip_address` varchar(45) DEFAULT NULL
+  ,`user_agent` text
+  ,`payload` longtext NOT NULL
+  ,`last_activity` int NOT NULL
+  ,PRIMARY KEY (`id`)
+  ,KEY `sessions_user_id_index` (`user_id`)
+  ,KEY `sessions_last_activity_index` (`last_activity`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+DROP TABLE IF EXISTS `cache`;
+CREATE TABLE `cache` (
+  `key` varchar(255) NOT NULL
+  ,`value` mediumtext NOT NULL
+  ,`expiration` int NOT NULL
+  ,PRIMARY KEY (`key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+DROP TABLE IF EXISTS `cache_locks`;
+CREATE TABLE `cache_locks` (
+  `key` varchar(255) NOT NULL
+  ,`owner` varchar(255) NOT NULL
+  ,`expiration` int NOT NULL
+  ,PRIMARY KEY (`key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+DROP TABLE IF EXISTS `jobs`;
+CREATE TABLE `jobs` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT
+  ,`queue` varchar(255) NOT NULL
+  ,`payload` longtext NOT NULL
+  ,`attempts` tinyint unsigned NOT NULL
+  ,`reserved_at` int unsigned DEFAULT NULL
+  ,`available_at` int unsigned NOT NULL
+  ,`created_at` int unsigned NOT NULL
+  ,PRIMARY KEY (`id`)
+  ,KEY `jobs_queue_index` (`queue`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+DROP TABLE IF EXISTS `job_batches`;
+CREATE TABLE `job_batches` (
+  `id` varchar(255) NOT NULL
+  ,`name` varchar(255) NOT NULL
+  ,`total_jobs` int NOT NULL
+  ,`pending_jobs` int NOT NULL
+  ,`failed_jobs` int NOT NULL
+  ,`failed_job_ids` longtext NOT NULL
+  ,`options` mediumtext
+  ,`cancelled_at` int DEFAULT NULL
+  ,`created_at` int NOT NULL
+  ,`finished_at` int DEFAULT NULL
+  ,PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+DROP TABLE IF EXISTS `failed_jobs`;
+CREATE TABLE `failed_jobs` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT
+  ,`uuid` varchar(255) NOT NULL
+  ,`connection` text NOT NULL
+  ,`queue` text NOT NULL
+  ,`payload` longtext NOT NULL
+  ,`exception` longtext NOT NULL
+  ,`failed_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+  ,PRIMARY KEY (`id`)
+  ,UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+DROP TABLE IF EXISTS `categories`;
+CREATE TABLE `categories` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT
+  ,`name` varchar(100) NOT NULL
+  ,`description` text
+  ,`is_active` tinyint(1) NOT NULL DEFAULT 1
+  ,`created_at` timestamp NULL DEFAULT NULL
+  ,`updated_at` timestamp NULL DEFAULT NULL
+  ,PRIMARY KEY (`id`)
+  ,UNIQUE KEY `categories_name_unique` (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+DROP TABLE IF EXISTS `products`;
+CREATE TABLE `products` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT
+  ,`category_id` bigint unsigned NOT NULL
+  ,`sku` varchar(50) NOT NULL
+  ,`name` varchar(150) NOT NULL
+  ,`brand` varchar(100) DEFAULT NULL
+  ,`compatible_vehicle` varchar(150) DEFAULT NULL
+  ,`purchase_price` decimal(12,2) NOT NULL DEFAULT 0.00
+  ,`selling_price` decimal(12,2) NOT NULL DEFAULT 0.00
+  ,`stock` int unsigned NOT NULL DEFAULT 0
+  ,`minimum_stock` int unsigned NOT NULL DEFAULT 0
+  ,`description` text
+  ,`image` varchar(255) DEFAULT NULL
+  ,`is_active` tinyint(1) NOT NULL DEFAULT 1
+  ,`created_at` timestamp NULL DEFAULT NULL
+  ,`updated_at` timestamp NULL DEFAULT NULL
+  ,PRIMARY KEY (`id`)
+  ,UNIQUE KEY `products_sku_unique` (`sku`)
+  ,KEY `products_category_id_foreign` (`category_id`)
+  ,CONSTRAINT `products_category_id_foreign` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+DROP TABLE IF EXISTS `suppliers`;
+CREATE TABLE `suppliers` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT
+  ,`name` varchar(150) NOT NULL
+  ,`company_name` varchar(150) DEFAULT NULL
+  ,`phone` varchar(30) DEFAULT NULL
+  ,`email` varchar(150) DEFAULT NULL
+  ,`address` text
+  ,`notes` text
+  ,`is_active` tinyint(1) NOT NULL DEFAULT 1
+  ,`created_at` timestamp NULL DEFAULT NULL
+  ,`updated_at` timestamp NULL DEFAULT NULL
+  ,PRIMARY KEY (`id`)
+  ,KEY `suppliers_name_index` (`name`)
+  ,KEY `suppliers_phone_index` (`phone`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+DROP TABLE IF EXISTS `purchases`;
+CREATE TABLE `purchases` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT
+  ,`purchase_number` varchar(40) NOT NULL
+  ,`supplier_id` bigint unsigned NOT NULL
+  ,`user_id` bigint unsigned NOT NULL
+  ,`purchase_date` date NOT NULL
+  ,`total` decimal(15,2) NOT NULL DEFAULT 0.00
+  ,`status` enum('draft','received') NOT NULL DEFAULT 'draft'
+  ,`received_at` timestamp NULL DEFAULT NULL
+  ,`notes` text
+  ,`created_at` timestamp NULL DEFAULT NULL
+  ,`updated_at` timestamp NULL DEFAULT NULL
+  ,PRIMARY KEY (`id`)
+  ,UNIQUE KEY `purchases_purchase_number_unique` (`purchase_number`)
+  ,KEY `purchases_supplier_id_foreign` (`supplier_id`)
+  ,KEY `purchases_user_id_foreign` (`user_id`)
+  ,CONSTRAINT `purchases_supplier_id_foreign` FOREIGN KEY (`supplier_id`) REFERENCES `suppliers` (`id`) ON DELETE RESTRICT
+  ,CONSTRAINT `purchases_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+DROP TABLE IF EXISTS `purchase_items`;
+CREATE TABLE `purchase_items` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT
+  ,`purchase_id` bigint unsigned NOT NULL
+  ,`product_id` bigint unsigned NOT NULL
+  ,`quantity` int unsigned NOT NULL
+  ,`unit_price` decimal(15,2) NOT NULL
+  ,`subtotal` decimal(15,2) NOT NULL
+  ,`created_at` timestamp NULL DEFAULT NULL
+  ,`updated_at` timestamp NULL DEFAULT NULL
+  ,PRIMARY KEY (`id`)
+  ,KEY `purchase_items_purchase_id_foreign` (`purchase_id`)
+  ,KEY `purchase_items_product_id_foreign` (`product_id`)
+  ,CONSTRAINT `purchase_items_purchase_id_foreign` FOREIGN KEY (`purchase_id`) REFERENCES `purchases` (`id`) ON DELETE CASCADE
+  ,CONSTRAINT `purchase_items_product_id_foreign` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+DROP TABLE IF EXISTS `sales`;
+CREATE TABLE `sales` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT
+  ,`invoice_number` varchar(50) NOT NULL
+  ,`user_id` bigint unsigned NOT NULL
+  ,`total` decimal(15,2) NOT NULL DEFAULT 0.00
+  ,`paid_amount` decimal(15,2) NOT NULL DEFAULT 0.00
+  ,`change_amount` decimal(15,2) NOT NULL DEFAULT 0.00
+  ,`payment_method` enum('cash','transfer','qris') NOT NULL DEFAULT 'cash'
+  ,`sale_date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+  ,`notes` text
+  ,`customer_name` varchar(100) DEFAULT NULL
+  ,`customer_phone` varchar(30) DEFAULT NULL
+  ,`discount` decimal(15,2) NOT NULL DEFAULT 0.00
+  ,`created_at` timestamp NULL DEFAULT NULL
+  ,`updated_at` timestamp NULL DEFAULT NULL
+  ,PRIMARY KEY (`id`)
+  ,UNIQUE KEY `sales_invoice_number_unique` (`invoice_number`)
+  ,KEY `sales_user_id_foreign` (`user_id`)
+  ,CONSTRAINT `sales_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+DROP TABLE IF EXISTS `sale_items`;
+CREATE TABLE `sale_items` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT
+  ,`sale_id` bigint unsigned NOT NULL
+  ,`product_id` bigint unsigned NOT NULL
+  ,`quantity` int unsigned NOT NULL
+  ,`unit_price` decimal(15,2) NOT NULL
+  ,`unit_cost` decimal(15,2) DEFAULT NULL
+  ,`subtotal` decimal(15,2) NOT NULL
+  ,`created_at` timestamp NULL DEFAULT NULL
+  ,`updated_at` timestamp NULL DEFAULT NULL
+  ,PRIMARY KEY (`id`)
+  ,KEY `sale_items_sale_id_foreign` (`sale_id`)
+  ,KEY `sale_items_product_id_foreign` (`product_id`)
+  ,CONSTRAINT `sale_items_sale_id_foreign` FOREIGN KEY (`sale_id`) REFERENCES `sales` (`id`) ON DELETE CASCADE
+  ,CONSTRAINT `sale_items_product_id_foreign` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+DROP TABLE IF EXISTS `expenses`;
+CREATE TABLE `expenses` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT
+  ,`user_id` bigint unsigned NOT NULL
+  ,`expense_number` varchar(255) NOT NULL
+  ,`category` varchar(255) NOT NULL
+  ,`description` varchar(255) NOT NULL
+  ,`amount` decimal(15,2) NOT NULL
+  ,`expense_date` date NOT NULL
+  ,`payment_method` varchar(255) NOT NULL DEFAULT 'cash'
+  ,`notes` text
+  ,`created_at` timestamp NULL DEFAULT NULL
+  ,`updated_at` timestamp NULL DEFAULT NULL
+  ,PRIMARY KEY (`id`)
+  ,UNIQUE KEY `expenses_expense_number_unique` (`expense_number`)
+  ,KEY `expenses_expense_date_index` (`expense_date`)
+  ,KEY `expenses_category_index` (`category`)
+  ,KEY `expenses_user_id_foreign` (`user_id`)
+  ,CONSTRAINT `expenses_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+DROP TABLE IF EXISTS `stock_movements`;
+CREATE TABLE `stock_movements` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT
+  ,`product_id` bigint unsigned NOT NULL
+  ,`user_id` bigint unsigned NOT NULL
+  ,`type` enum('masuk','keluar') NOT NULL
+  ,`quantity` int unsigned NOT NULL
+  ,`stock_before` int unsigned NOT NULL
+  ,`stock_after` int unsigned NOT NULL
+  ,`source` varchar(255) DEFAULT NULL
+  ,`reference` varchar(255) DEFAULT NULL
+  ,`notes` text
+  ,`created_at` timestamp NULL DEFAULT NULL
+  ,`updated_at` timestamp NULL DEFAULT NULL
+  ,PRIMARY KEY (`id`)
+  ,KEY `stock_movements_type_index` (`type`)
+  ,KEY `stock_movements_created_at_index` (`created_at`)
+  ,KEY `stock_movements_product_id_foreign` (`product_id`)
+  ,KEY `stock_movements_user_id_foreign` (`user_id`)
+  ,CONSTRAINT `stock_movements_product_id_foreign` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE RESTRICT
+  ,CONSTRAINT `stock_movements_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Riwayat migrasi Laravel (agar 'php artisan migrate' tidak mengulang)
+INSERT INTO `migrations` (`id`,`migration`,`batch`) VALUES (1,'0001_01_01_000000_create_users_table',1);
+INSERT INTO `migrations` (`id`,`migration`,`batch`) VALUES (2,'0001_01_01_000001_create_cache_table',1);
+INSERT INTO `migrations` (`id`,`migration`,`batch`) VALUES (3,'0001_01_01_000002_create_jobs_table',1);
+INSERT INTO `migrations` (`id`,`migration`,`batch`) VALUES (4,'2026_11_21_195125_add_role_to_users_table',1);
+INSERT INTO `migrations` (`id`,`migration`,`batch`) VALUES (5,'2026_11_21_204810_create_categories_table',1);
+INSERT INTO `migrations` (`id`,`migration`,`batch`) VALUES (6,'2026_11_21_211607_create_products_table',1);
+INSERT INTO `migrations` (`id`,`migration`,`batch`) VALUES (7,'2026_11_22_002458_add_image_to_products_table',1);
+INSERT INTO `migrations` (`id`,`migration`,`batch`) VALUES (8,'2026_11_22_010353_create_suppliers_table',1);
+INSERT INTO `migrations` (`id`,`migration`,`batch`) VALUES (9,'2026_11_22_011958_create_purchases_table',1);
+INSERT INTO `migrations` (`id`,`migration`,`batch`) VALUES (10,'2026_11_22_012006_create_purchase_items_table',1);
+INSERT INTO `migrations` (`id`,`migration`,`batch`) VALUES (11,'2026_11_22_013558_create_sales_table',1);
+INSERT INTO `migrations` (`id`,`migration`,`batch`) VALUES (12,'2026_11_22_013607_create_sale_items_table',1);
+INSERT INTO `migrations` (`id`,`migration`,`batch`) VALUES (13,'2026_11_22_022554_create_expenses_table',1);
+INSERT INTO `migrations` (`id`,`migration`,`batch`) VALUES (14,'2026_11_22_024123_add_unit_cost_to_sale_items_table',1);
+INSERT INTO `migrations` (`id`,`migration`,`batch`) VALUES (15,'2026_11_22_030315_create_stock_movements_table',1);
+INSERT INTO `migrations` (`id`,`migration`,`batch`) VALUES (16,'2026_11_22_234838_add_is_active_to_users_table',1);
+INSERT INTO `migrations` (`id`,`migration`,`batch`) VALUES (17,'2026_11_25_000001_add_customer_and_discount_to_sales_table',1);
 
 -- users (4 baris)
 INSERT INTO `users` (`id`,`name`,`email`,`email_verified_at`,`password`,`remember_token`,`created_at`,`updated_at`,`role`,`is_active`) VALUES (1,'Nanda Rizki Ramadhan','admin@obengplus.test','2026-11-29 00:16:42','$2y$12$PhXd5fDU59sRce62U4xDfO2E0NIrGusz5NGxIfEn6zLhuU18KVX3O',NULL,'2026-11-29 00:16:42','2026-11-29 00:16:42','admin',1);
@@ -207,3 +511,4 @@ INSERT INTO `stock_movements` (`id`,`product_id`,`user_id`,`type`,`quantity`,`st
 INSERT INTO `stock_movements` (`id`,`product_id`,`user_id`,`type`,`quantity`,`stock_before`,`stock_after`,`source`,`reference`,`notes`,`created_at`,`updated_at`) VALUES (3,16,1,'keluar',1,3,2,'manual','MAN-20261121163000','Dipakai untuk demo di etalase','2026-11-21 16:30:00','2026-11-21 16:30:00');
 INSERT INTO `stock_movements` (`id`,`product_id`,`user_id`,`type`,`quantity`,`stock_before`,`stock_after`,`source`,`reference`,`notes`,`created_at`,`updated_at`) VALUES (4,3,1,'masuk',5,13,18,'manual','MAN-20261125163000','Retur dari pelanggan','2026-11-25 16:30:00','2026-11-25 16:30:00');
 
+SET FOREIGN_KEY_CHECKS=1;
