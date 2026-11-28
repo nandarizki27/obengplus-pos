@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Storage;
@@ -114,11 +115,44 @@ class ProductController extends Controller
 
     public function destroy(Product $product)
 {
-    if ($product->image) {
-        Storage::disk('public')->delete($product->image);
+    // Produk yang sudah punya data historis tidak boleh dihapus (data tidak ikut terhapus).
+    $usedIn = [];
+
+    if ($product->saleItems()->exists()) {
+        $usedIn[] = 'transaksi penjualan';
     }
 
-    $product->delete();
+    if ($product->purchaseItems()->exists()) {
+        $usedIn[] = 'transaksi pembelian';
+    }
+
+    if ($product->stockMovements()->exists()) {
+        $usedIn[] = 'riwayat stok';
+    }
+
+    if ($usedIn !== []) {
+        return redirect()->route('admin.products.index')
+            ->with('error', 'Produk "' . $product->name . '" tidak dapat dihapus karena sudah tercatat di '
+                . implode(', ', $usedIn)
+                . '. Jika produk tidak dijual lagi, nonaktifkan produk melalui menu Edit.');
+    }
+
+    $imagePath = $product->image;
+
+    try {
+        $product->delete();
+    } catch (QueryException $e) {
+        // Cadangan bila ada relasi lain yang menahan penghapusan: data & gambar tetap aman.
+        report($e);
+
+        return redirect()->route('admin.products.index')
+            ->with('error', 'Produk "' . $product->name . '" tidak dapat dihapus karena masih terhubung dengan data lain. Tidak ada data yang diubah.');
+    }
+
+    // File gambar baru dihapus setelah data produk benar-benar terhapus dari database.
+    if ($imagePath) {
+        Storage::disk('public')->delete($imagePath);
+    }
 
     return redirect()->route('admin.products.index')
         ->with('success', 'Produk berhasil dihapus.');
