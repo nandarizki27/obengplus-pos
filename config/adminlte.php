@@ -78,7 +78,7 @@ return [
     */
 
     'logo' => '<b>OBENGPLUS</b>',
-    'logo_img' => 'images/obengplus-mark.svg',
+    'logo_img' => null,
     'logo_img_class' => 'brand-image',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs opacity-75',
