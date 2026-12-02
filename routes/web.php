@@ -89,7 +89,7 @@ Route::resource('services', ServiceController::class)
     ->except(['show']);
 
 Route::resource('expense-categories', ExpenseCategoryController::class)
-    ->only(['index', 'store', 'update', 'destroy']);
+    ->only(['store', 'update', 'destroy']);
 
 Route::get('profit-reports', [ProfitReportController::class, 'index'])
     ->name('profit-reports.index');

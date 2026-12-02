@@ -9,14 +9,6 @@ use Illuminate\Validation\Rule;
 
 class ExpenseCategoryController extends Controller
 {
-    public function index()
-    {
-        $categories = ExpenseCategory::orderBy('name')->get();
-        $usage = Expense::selectRaw('category, count(*) as total')->groupBy('category')->pluck('total', 'category');
-
-        return view('admin.expense-categories.index', compact('categories', 'usage'));
-    }
-
     public function store(Request $request)
     {
         $data = $request->validate([

@@ -838,12 +838,6 @@ return [
         'can' => 'admin-access',
     ],
     [
-        'text' => 'Kategori Pengeluaran',
-        'route' => 'admin.expense-categories.index',
-        'icon' => 'bi bi-tags',
-        'can' => 'admin-access',
-    ],
-    [
         'text' => 'Manajemen Pengguna',
         'route' => 'admin.users.index',
         'icon' => 'bi bi-people',

@@ -37,9 +37,15 @@ class ExpenseController extends Controller
 
         $totalExpense = (clone $query)->sum('amount');
 
+        $categories = ExpenseCategory::orderBy('name')->get();
+        $categoryUsage = Expense::selectRaw('category, count(*) as total')
+            ->groupBy('category')->pluck('total', 'category');
+
         return view('admin.expenses.index', compact(
             'expenses',
-            'totalExpense'
+            'totalExpense',
+            'categories',
+            'categoryUsage'
         ));
     }
 
