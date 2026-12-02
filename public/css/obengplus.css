@@ -172,6 +172,10 @@ a { text-underline-offset: .18em; }
   opacity: 1 !important;
   box-shadow: none !important;
 }
+/* Logo gambar disembunyikan: sidebar hanya menampilkan teks OBENGPLUS.
+   Hapus aturan ini untuk menampilkan kembali logo (images/obengplus-mark.svg). */
+.sidebar-brand .brand-link .brand-image,
+.sidebar-brand .brand-link .brand-image-xs { display: none; }
 .sidebar-brand .brand-text {
   margin: 0;
   font-family: var(--ob-font-display);
