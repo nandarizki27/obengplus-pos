@@ -802,6 +802,12 @@ return [
 ],
 
     [
+        'text' => 'Jasa',
+        'route' => 'admin.services.index',
+        'icon' => 'bi bi-tools',
+        'can' => 'admin-access',
+    ],
+    [
         'text' => 'Persediaan',
         'route' => 'admin.stocks.index',
         'icon' => 'bi bi-boxes',
@@ -829,6 +835,12 @@ return [
         'text' => 'Pengeluaran',
         'route' => 'admin.expenses.index',
         'icon' => 'bi bi-wallet2',
+        'can' => 'admin-access',
+    ],
+    [
+        'text' => 'Kategori Pengeluaran',
+        'route' => 'admin.expense-categories.index',
+        'icon' => 'bi bi-tags',
         'can' => 'admin-access',
     ],
     [

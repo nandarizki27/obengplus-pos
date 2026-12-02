@@ -13,6 +13,8 @@ use App\Http\Controllers\ProfitReportController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\CashierDashboardController;
+use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\ExpenseCategoryController;
 
 Route::get('/', function () {
     if (!auth()->check()) {
@@ -82,6 +84,12 @@ Route::get('reports', [ReportController::class, 'index'])
 Route::resource('expenses', ExpenseController::class)
     ->except(['show'])
     ->names('expenses');    
+
+Route::resource('services', ServiceController::class)
+    ->except(['show']);
+
+Route::resource('expense-categories', ExpenseCategoryController::class)
+    ->only(['index', 'store', 'update', 'destroy']);
 
 Route::get('profit-reports', [ProfitReportController::class, 'index'])
     ->name('profit-reports.index');

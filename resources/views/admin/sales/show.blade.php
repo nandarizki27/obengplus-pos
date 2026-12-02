@@ -61,7 +61,7 @@
         <table class="table table-bordered">
             <thead>
                 <tr>
-                    <th>Produk</th>
+                    <th>Produk / Jasa</th>
                     <th>Harga</th>
                     <th>Jumlah</th>
                     <th>Subtotal</th>
@@ -70,7 +70,7 @@
             <tbody>
                 @foreach($sale->items as $item)
                     <tr>
-                        <td>{{ $item->product->name }}</td>
+                        <td>{{ $item->display_name }}</td>
                         <td>Rp {{ number_format($item->unit_price, 0, ',', '.') }}</td>
                         <td>{{ $item->quantity }}</td>
                         <td>Rp {{ number_format($item->subtotal, 0, ',', '.') }}</td>

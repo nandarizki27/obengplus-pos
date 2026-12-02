@@ -1,18 +1,37 @@
 <div class="mb-3">
     <label>Kategori Pengeluaran</label>
-    <select name="category" class="form-select" required>
+    @php $selectedCategory = old('category', $expense->category ?? ''); @endphp
+    <select name="category" id="expenseCategory" class="form-select" required>
         <option value="">-- Pilih Kategori --</option>
-        @foreach(['Listrik', 'Air', 'Internet', 'Transportasi', 'Perlengkapan Toko', 'Gaji', 'Perawatan', 'Lainnya'] as $category)
-            <option value="{{ $category }}"
-                {{ old('category', $expense->category ?? '') == $category ? 'selected' : '' }}>
-                {{ $category }}
-            </option>
+        @foreach($categories as $category)
+            <option value="{{ $category }}" {{ $selectedCategory == $category ? 'selected' : '' }}>{{ $category }}</option>
         @endforeach
+        <option value="__new__" {{ $selectedCategory == '__new__' ? 'selected' : '' }}>+ Tambah kategori baru...</option>
     </select>
+    <input type="text" name="new_category" id="newCategory" class="form-control mt-2 {{ $selectedCategory == '__new__' ? '' : 'd-none' }}"
+        value="{{ old('new_category') }}" maxlength="100" placeholder="Nama kategori baru, contoh: Sewa Ruko">
     @error('category')
         <small class="text-danger">{{ $message }}</small>
     @enderror
+    @error('new_category')
+        <small class="text-danger">{{ $message }}</small>
+    @enderror
 </div>
+@push('js')
+<script>
+    (function () {
+        var sel = document.getElementById('expenseCategory'), inp = document.getElementById('newCategory');
+        function sync() {
+            var on = sel.value === '__new__';
+            inp.classList.toggle('d-none', !on);
+            inp.required = on;
+            if (on) inp.focus();
+        }
+        sel.addEventListener('change', sync);
+        inp.required = sel.value === '__new__';
+    })();
+</script>
+@endpush
 
 <div class="mb-3">
     <label>Keterangan</label>

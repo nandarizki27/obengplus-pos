@@ -47,6 +47,20 @@ class DummyDataSeeder extends Seeder
             $adminId = 1;
             $kasirIds = [2, 3];
 
+            // ---------- JASA ----------
+            foreach ([
+                ['Jasa Pasang Head Unit', 'Pasang head unit/monitor, termasuk kabel pengait', 150000],
+                ['Jasa Pasang Speaker', 'Per titik speaker', 75000],
+                ['Jasa Pasang Subwoofer & Power', 'Termasuk perapian kabel', 200000],
+                ['Jasa Pasang Lampu', 'Lampu utama/kabut', 100000],
+                ['Jasa Pasang Kamera Mundur', null, 125000],
+            ] as $svc) {
+                DB::table('services')->insert([
+                    'name' => $svc[0], 'description' => $svc[1], 'price' => $svc[2], 'is_active' => 1,
+                    'created_at' => $now, 'updated_at' => $now,
+                ]);
+            }
+
             // ---------- CATEGORIES ----------
             $cats = [
                 ['Head Unit & Monitor', 'Head unit, monitor, dan layar audio mobil', 1],
