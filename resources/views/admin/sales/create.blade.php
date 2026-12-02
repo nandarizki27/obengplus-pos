@@ -12,12 +12,15 @@
     <div class="col-md-7">
         <div class="card">
             <div class="card-header">
-                <h3 class="card-title">Pilih Produk</h3>
+                <ul class="nav nav-pills" id="itemTabs">
+                    <li class="nav-item"><button type="button" class="nav-link active" data-tab="products"><i class="bi bi-box-seam"></i> Produk</button></li>
+                    <li class="nav-item"><button type="button" class="nav-link" data-tab="services"><i class="bi bi-tools"></i> Jasa</button></li>
+                </ul>
             </div>
             <div class="card-body">
                 <input type="text" id="searchProduct" class="form-control mb-3" placeholder="Cari nama produk atau SKU...">
 
-                <div class="table-responsive pos-products-wrap">
+                <div class="table-responsive pos-products-wrap" id="tab-products">
                     <table class="table table-bordered table-hover no-stack pos-products">
                         <thead>
                             <tr>
@@ -50,6 +53,39 @@
                                     </td>
                                 </tr>
                             @endforeach
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-responsive pos-products-wrap d-none" id="tab-services">
+                    <table class="table table-bordered table-hover no-stack pos-products">
+                        <thead>
+                            <tr>
+                                <th>Jasa</th>
+                                <th>Tarif</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($services as $service)
+                                <tr class="service-row" data-name="{{ strtolower($service->name) }}">
+                                    <td>
+                                        <strong>{{ $service->name }}</strong>
+                                        @if($service->description)<br><small>{{ $service->description }}</small>@endif
+                                    </td>
+                                    <td>Rp {{ number_format($service->price, 0, ',', '.') }}</td>
+                                    <td>
+                                        <button type="button" class="btn btn-primary btn-sm add-service"
+                                            data-id="{{ $service->id }}"
+                                            data-name="{{ $service->name }}"
+                                            data-price="{{ $service->price }}">
+                                            <i class="bi bi-plus-lg"></i> Tambah
+                                        </button>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="3" class="text-center text-muted">Belum ada jasa. Admin dapat menambahkannya di menu Jasa.</td></tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
@@ -193,7 +229,7 @@
         let total = 0;
         let index = 0;
 
-        Object.values(cart).forEach(item => {
+        Object.entries(cart).forEach(([key, item]) => {
             const subtotal = item.price * item.quantity;
             total += subtotal;
 
@@ -201,19 +237,25 @@
 
             const nameCell = document.createElement('td');
             nameCell.textContent = item.name;
+            if (item.type === 'service') {
+                const tag = document.createElement('span');
+                tag.className = 'badge text-bg-info ms-1';
+                tag.textContent = 'Jasa';
+                nameCell.appendChild(tag);
+            }
 
             const quantityCell = document.createElement('td');
             const quantityInput = document.createElement('input');
             quantityInput.type = 'number';
             quantityInput.min = '1';
-            quantityInput.max = String(item.stock);
+            if (item.stock !== null) quantityInput.max = String(item.stock);
             quantityInput.value = item.quantity;
             quantityInput.className = 'form-control form-control-sm';
 
             quantityInput.addEventListener('change', function () {
                 const quantity = parseInt(this.value);
 
-                if (!Number.isInteger(quantity) || quantity < 1 || quantity > item.stock) {
+                if (!Number.isInteger(quantity) || quantity < 1 || (item.stock !== null && quantity > item.stock)) {
                     alert('Jumlah melebihi stok yang tersedia.');
                     this.value = item.quantity;
                     return;
@@ -223,9 +265,14 @@
                 renderCart();
             });
 
+            const typeInput = document.createElement('input');
+            typeInput.type = 'hidden';
+            typeInput.name = `item_type[${index}]`;
+            typeInput.value = item.type;
+
             const productInput = document.createElement('input');
             productInput.type = 'hidden';
-            productInput.name = `product_id[${index}]`;
+            productInput.name = `item_id[${index}]`;
             productInput.value = item.id;
 
             const quantityHidden = document.createElement('input');
@@ -234,6 +281,7 @@
             quantityHidden.value = item.quantity;
 
             quantityCell.appendChild(quantityInput);
+            quantityCell.appendChild(typeInput);
             quantityCell.appendChild(productInput);
             quantityCell.appendChild(quantityHidden);
 
@@ -246,7 +294,7 @@
             removeButton.className = 'btn btn-danger btn-sm';
             removeButton.textContent = 'X';
             removeButton.addEventListener('click', function () {
-                delete cart[item.id];
+                delete cart[key];
                 renderCart();
             });
 
@@ -284,18 +332,19 @@
 
     document.querySelectorAll('.add-product').forEach(button => {
         button.addEventListener('click', function () {
-            const id = this.dataset.id;
+            const key = 'product:' + this.dataset.id;
 
-            if (cart[id]) {
-                if (cart[id].quantity >= cart[id].stock) {
+            if (cart[key]) {
+                if (cart[key].quantity >= cart[key].stock) {
                     alert('Stok produk tidak mencukupi.');
                     return;
                 }
 
-                cart[id].quantity++;
+                cart[key].quantity++;
             } else {
-                cart[id] = {
-                    id: id,
+                cart[key] = {
+                    type: 'product',
+                    id: this.dataset.id,
                     name: this.dataset.name,
                     price: Number(this.dataset.price),
                     stock: Number(this.dataset.stock),
@@ -307,6 +356,40 @@
         });
     });
 
+    document.querySelectorAll('.add-service').forEach(button => {
+        button.addEventListener('click', function () {
+            const key = 'service:' + this.dataset.id;
+
+            if (cart[key]) {
+                cart[key].quantity++;
+            } else {
+                cart[key] = {
+                    type: 'service',
+                    id: this.dataset.id,
+                    name: this.dataset.name,
+                    price: Number(this.dataset.price),
+                    stock: null,
+                    quantity: 1
+                };
+            }
+
+            renderCart();
+        });
+    });
+
+    let activeTab = 'products';
+    document.querySelectorAll('#itemTabs [data-tab]').forEach(tab => {
+        tab.addEventListener('click', function () {
+            activeTab = this.dataset.tab;
+            document.querySelectorAll('#itemTabs .nav-link').forEach(t => t.classList.toggle('active', t === this));
+            document.getElementById('tab-products').classList.toggle('d-none', activeTab !== 'products');
+            document.getElementById('tab-services').classList.toggle('d-none', activeTab !== 'services');
+            const search = document.getElementById('searchProduct');
+            search.placeholder = activeTab === 'products' ? 'Cari nama produk atau SKU...' : 'Cari nama jasa...';
+            search.dispatchEvent(new Event('input'));
+        });
+    });
+
     document.getElementById('searchProduct').addEventListener('input', function () {
         const keyword = this.value.toLowerCase();
 
@@ -315,6 +398,10 @@
             const sku = row.dataset.sku;
 
             row.style.display = name.includes(keyword) || sku.includes(keyword) ? '' : 'none';
+        });
+
+        document.querySelectorAll('.service-row').forEach(row => {
+            row.style.display = row.dataset.name.includes(keyword) ? '' : 'none';
         });
     });
 

@@ -24,7 +24,6 @@
                 <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_40rem_at_0%_110%,rgba(201,165,92,.16),transparent_60%)]"></div>
 
                 <a href="/" class="relative flex items-center gap-3">
-                    <img src="{{ asset('images/obengplus-mark.svg') }}" alt="" class="h-10 w-10">
                     <span class="font-serif text-xl font-bold tracking-[.18em] text-brass-light">OBENGPLUS</span>
                 </a>
 
@@ -44,7 +43,6 @@
             {{-- Formulir --}}
             <main class="flex min-h-screen flex-col items-center justify-center px-6 py-10 lg:min-h-0">
                 <a href="/" class="mb-8 flex items-center gap-3 lg:hidden">
-                    <img src="{{ asset('images/obengplus-mark.svg') }}" alt="" class="h-10 w-10">
                     <span class="font-serif text-xl font-bold tracking-[.18em] text-ink">OBENGPLUS</span>
                 </a>
 

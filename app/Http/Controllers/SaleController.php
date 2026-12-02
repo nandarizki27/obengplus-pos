@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Sale;
 use App\Models\Product;
+use App\Models\Service;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -35,14 +36,18 @@ class SaleController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('admin.sales.create', compact('products'));
+        $services = Service::where('is_active', true)->orderBy('name')->get();
+
+        return view('admin.sales.create', compact('products', 'services'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'product_id' => ['required', 'array', 'min:1'],
-            'product_id.*' => ['required', 'distinct', 'exists:products,id'],
+            'item_type' => ['required', 'array', 'min:1'],
+            'item_type.*' => ['required', 'in:product,service'],
+            'item_id' => ['required', 'array'],
+            'item_id.*' => ['required', 'integer'],
             'quantity' => ['required', 'array'],
             'quantity.*' => ['required', 'integer', 'min:1'],
             'paid_amount' => ['required', 'numeric', 'min:0'],
@@ -53,9 +58,20 @@ class SaleController extends Controller
             'discount' => ['nullable', 'numeric', 'min:0'],
         ]);
 
-        if (count($validated['product_id']) !== count($validated['quantity'])) {
+        $count = count($validated['item_type']);
+
+        if ($count !== count($validated['item_id']) || $count !== count($validated['quantity'])) {
             throw ValidationException::withMessages([
-                'product_id' => 'Data produk penjualan tidak lengkap.',
+                'item_id' => 'Data item penjualan tidak lengkap.',
+            ]);
+        }
+
+        $keys = collect($validated['item_type'])
+            ->map(fn ($type, $i) => $type . ':' . $validated['item_id'][$i]);
+
+        if ($keys->count() !== $keys->unique()->count()) {
+            throw ValidationException::withMessages([
+                'item_id' => 'Item yang sama tidak boleh dimasukkan dua kali.',
             ]);
         }
 
@@ -63,16 +79,49 @@ class SaleController extends Controller
             $items = [];
             $total = 0;
 
-            foreach ($validated['product_id'] as $index => $productId) {
-                $product = Product::whereKey($productId)
-                    ->lockForUpdate()
-                    ->firstOrFail();
-
+            foreach ($validated['item_type'] as $index => $type) {
+                $itemId = (int) $validated['item_id'][$index];
                 $quantity = (int) $validated['quantity'][$index];
+
+                if ($type === 'service') {
+                    $service = Service::whereKey($itemId)->first();
+
+                    if (!$service || !$service->is_active) {
+                        throw ValidationException::withMessages([
+                            'item_id' => 'Jasa tidak ditemukan atau sedang tidak aktif.',
+                        ]);
+                    }
+
+                    $unitPrice = (float) $service->price;
+                    $subtotal = $unitPrice * $quantity;
+
+                    $items[] = [
+                        'product_id' => null,
+                        'service_id' => $service->id,
+                        'item_name' => $service->name,
+                        'quantity' => $quantity,
+                        'unit_price' => $unitPrice,
+                        'unit_cost' => 0,
+                        'subtotal' => $subtotal,
+                    ];
+
+                    $total += $subtotal;
+                    continue;
+                }
+
+                $product = Product::whereKey($itemId)
+                    ->lockForUpdate()
+                    ->first();
+
+                if (!$product) {
+                    throw ValidationException::withMessages([
+                        'item_id' => 'Produk tidak ditemukan.',
+                    ]);
+                }
 
                 if (!$product->is_active) {
                     throw ValidationException::withMessages([
-                        'product_id' => 'Produk ' . $product->name . ' sedang tidak aktif.',
+                        'item_id' => 'Produk ' . $product->name . ' sedang tidak aktif.',
                     ]);
                 }
 
@@ -88,6 +137,8 @@ class SaleController extends Controller
 
                 $items[] = [
                     'product_id' => $product->id,
+                    'service_id' => null,
+                    'item_name' => $product->name,
                     'quantity' => $quantity,
                     'unit_price' => $unitPrice,
                     'unit_cost' => $unitCost,
@@ -132,8 +183,10 @@ class SaleController extends Controller
             foreach ($items as $item) {
                 $sale->items()->create($item);
 
-                Product::whereKey($item['product_id'])
-                    ->decrement('stock', $item['quantity']);
+                if ($item['product_id']) {
+                    Product::whereKey($item['product_id'])
+                        ->decrement('stock', $item['quantity']);
+                }
             }
 
             return $sale;
@@ -157,7 +210,7 @@ class SaleController extends Controller
         abort(403, 'Anda tidak memiliki akses ke transaksi ini.');
     }
 
-    $sale->load(['user', 'items.product']);
+    $sale->load(['user', 'items.product', 'items.service']);
 
     $view = auth()->user()->role === 'kasir'
         ? 'kasir.sales.show'

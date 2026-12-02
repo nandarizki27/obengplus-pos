@@ -51,9 +51,12 @@
     doc.text('WA ' + cfg.phone + '    IG ' + cfg.instagram + '    FB ' + cfg.facebook, M, 27);
 
     // nomor nota
-    doc.setLineWidth(0.6); doc.roundedRect(M, 30, 46, 8, 4, 4);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
-    doc.text(d.no.replace('-', ' - '), M + 23, 35.6, { align: 'center' });
+    // nomor invoice (mis. INV-20261201104129-KTD7), font mengecil otomatis agar muat
+    var nw = 70;
+    doc.setLineWidth(0.6); doc.roundedRect(M, 30, nw, 8, 4, 4);
+    doc.setFont('helvetica', 'bold'); var nf = 11; doc.setFontSize(nf);
+    while (doc.getTextWidth(d.no) > nw - 8 && nf > 6) { nf -= 0.5; doc.setFontSize(nf); }
+    doc.text(d.no, M + nw / 2, 35.4, { align: 'center' });
 
     // kanan: tanggal / kepada / hp
     doc.setFontSize(7.5); doc.setLineWidth(0.25);

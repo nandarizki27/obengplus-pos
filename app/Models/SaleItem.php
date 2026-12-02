@@ -10,6 +10,8 @@ class SaleItem extends Model
     protected $fillable = [
         'sale_id',
         'product_id',
+        'service_id',
+        'item_name',
         'quantity',
         'unit_price',
         'unit_cost',
@@ -28,6 +30,17 @@ class SaleItem extends Model
     public function sale(): BelongsTo
     {
         return $this->belongsTo(Sale::class);
+    }
+
+    public function service(): BelongsTo
+    {
+        return $this->belongsTo(Service::class);
+    }
+
+    /** Nama baris pada struk/nota: produk, jasa, atau nama yang tersimpan saat transaksi. */
+    public function getDisplayNameAttribute(): string
+    {
+        return $this->item_name ?? $this->product?->name ?? $this->service?->name ?? '-';
     }
 
     public function product(): BelongsTo

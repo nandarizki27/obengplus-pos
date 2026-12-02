@@ -9,6 +9,8 @@
 @stop
 
 @section('content')
+@include('admin.reports._sales_chart')
+
 <div class="card">
     <div class="card-header">
         <h3 class="card-title">Filter Periode Laporan</h3>

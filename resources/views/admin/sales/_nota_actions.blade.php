@@ -1,5 +1,5 @@
 @php
-    $notaNo = config('nota.prefix') . now()->parse($sale->sale_date)->format('y') . '-' . str_pad($sale->id, 5, '0', STR_PAD_LEFT);
+    $notaNo = $sale->invoice_number;
     $notaSale = [
         'no' => $notaNo,
         'date' => $sale->sale_date->format('d/m/Y'),
@@ -9,7 +9,7 @@
         'total' => (float) $sale->total,
         'items' => $sale->items->map(fn ($i) => [
             'q' => $i->quantity,
-            'n' => $i->product->name,
+            'n' => $i->display_name,
             'p' => (float) $i->unit_price,
             's' => (float) $i->subtotal,
         ])->values(),

@@ -13,6 +13,12 @@
         {{ session('success') }}
     </div>
 @endif
+@if(session('error'))
+    <div class="alert alert-danger">{{ session('error') }}</div>
+@endif
+@if($errors->any())
+    <div class="alert alert-danger">{{ $errors->first() }}</div>
+@endif
 
 <div class="row">
     <div class="col-md-4">
@@ -32,6 +38,9 @@
     <div class="card-header">
         <h3 class="card-title">Daftar Pengeluaran</h3>
         <div class="card-tools">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#categoryModal">
+                <i class="bi bi-tags"></i> Kelola Kategori
+            </button>
             <a href="{{ route('admin.expenses.create') }}" class="btn btn-primary btn-sm">
                 <i class="bi bi-plus-lg"></i> Tambah Pengeluaran
             </a>
@@ -123,6 +132,40 @@
         </div>
 
         {{ $expenses->links() }}
+    </div>
+</div>
+
+<div class="modal fade" id="categoryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Kategori Pengeluaran</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body">
+                <form action="{{ route('admin.expense-categories.store') }}" method="POST" class="d-flex gap-2 mb-3">
+                    @csrf
+                    <input type="text" name="name" class="form-control" maxlength="100" placeholder="Kategori baru, contoh: Sewa Ruko" required>
+                    <button class="btn btn-primary text-nowrap" type="submit"><i class="bi bi-plus-lg"></i> Tambah</button>
+                </form>
+
+                @foreach($categories as $category)
+                    @php $used = $categoryUsage[$category->name] ?? 0; @endphp
+                    <div class="d-flex gap-2 align-items-center mb-2">
+                        <form action="{{ route('admin.expense-categories.update', $category) }}" method="POST" class="d-flex gap-2 flex-grow-1">
+                            @csrf @method('PUT')
+                            <input type="text" name="name" value="{{ $category->name }}" class="form-control form-control-sm" maxlength="100" required>
+                            <button class="btn btn-warning btn-sm" type="submit" title="Simpan nama"><i class="bi bi-check2"></i></button>
+                        </form>
+                        <form action="{{ route('admin.expense-categories.destroy', $category) }}" method="POST" onsubmit="return confirm('Hapus kategori ini?')">
+                            @csrf @method('DELETE')
+                            <button class="btn btn-danger btn-sm" type="submit" @disabled($used) title="{{ $used ? 'Dipakai ' . $used . ' pengeluaran' : 'Hapus' }}"><i class="bi bi-trash3"></i></button>
+                        </form>
+                    </div>
+                @endforeach
+                <small class="text-muted">Kategori yang masih dipakai pengeluaran tidak bisa dihapus. Mengganti nama ikut mengubah pengeluaran lama.</small>
+            </div>
+        </div>
     </div>
 </div>
 @stop
