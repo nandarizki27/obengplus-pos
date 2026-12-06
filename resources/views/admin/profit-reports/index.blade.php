@@ -4,7 +4,7 @@
 
 @section('content_header')
     <h1>Laporan Laba Rugi</h1>
-    <p class="text-muted">Ringkasan keuangan OBENGPLUS.</p>
+    <p class="text-muted">Ringkasan keuangan RAHAYU GEMILANG SEJAHTERA.</p>
 @stop
 
 @section('content')

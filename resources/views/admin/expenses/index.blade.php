@@ -4,7 +4,7 @@
 
 @section('content_header')
     <h1>Pengeluaran Operasional</h1>
-    <p class="text-muted">Kelola seluruh pengeluaran toko OBENGPLUS.</p>
+    <p class="text-muted">Kelola seluruh pengeluaran perusahaan RAHAYU GEMILANG SEJAHTERA.</p>
 @stop
 
 @section('content')

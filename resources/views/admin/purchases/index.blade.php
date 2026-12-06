@@ -5,7 +5,7 @@
 
 @section('content_header')
     <h1>Pembelian Barang</h1>
-    <p class="text-muted">Riwayat pengadaan barang OBENGPLUS</p>
+    <p class="text-muted">Riwayat pengadaan barang RAHAYU GEMILANG SEJAHTERA</p>
 @stop
 
 @section('content')

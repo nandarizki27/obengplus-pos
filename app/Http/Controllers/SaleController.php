@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Sale;
 use App\Models\Product;
-use App\Models\Service;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -36,16 +35,14 @@ class SaleController extends Controller
             ->orderBy('name')
             ->get();
 
-        $services = Service::where('is_active', true)->orderBy('name')->get();
-
-        return view('admin.sales.create', compact('products', 'services'));
+        return view('admin.sales.create', compact('products'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
             'item_type' => ['required', 'array', 'min:1'],
-            'item_type.*' => ['required', 'in:product,service'],
+            'item_type.*' => ['required', 'in:product'],
             'item_id' => ['required', 'array'],
             'item_id.*' => ['required', 'integer'],
             'quantity' => ['required', 'array'],
@@ -82,32 +79,6 @@ class SaleController extends Controller
             foreach ($validated['item_type'] as $index => $type) {
                 $itemId = (int) $validated['item_id'][$index];
                 $quantity = (int) $validated['quantity'][$index];
-
-                if ($type === 'service') {
-                    $service = Service::whereKey($itemId)->first();
-
-                    if (!$service || !$service->is_active) {
-                        throw ValidationException::withMessages([
-                            'item_id' => 'Jasa tidak ditemukan atau sedang tidak aktif.',
-                        ]);
-                    }
-
-                    $unitPrice = (float) $service->price;
-                    $subtotal = $unitPrice * $quantity;
-
-                    $items[] = [
-                        'product_id' => null,
-                        'service_id' => $service->id,
-                        'item_name' => $service->name,
-                        'quantity' => $quantity,
-                        'unit_price' => $unitPrice,
-                        'unit_cost' => 0,
-                        'subtotal' => $subtotal,
-                    ];
-
-                    $total += $subtotal;
-                    continue;
-                }
 
                 $product = Product::whereKey($itemId)
                     ->lockForUpdate()
@@ -210,7 +181,7 @@ class SaleController extends Controller
         abort(403, 'Anda tidak memiliki akses ke transaksi ini.');
     }
 
-    $sale->load(['user', 'items.product', 'items.service']);
+    $sale->load(['user', 'items.product']);
 
     $view = auth()->user()->role === 'kasir'
         ? 'kasir.sales.show'

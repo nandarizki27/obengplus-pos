@@ -1,20 +1,23 @@
 <?php
 
-/* Data kop & footer nota. Ubah di sini bila ada perubahan. */
+/*
+ * Data kop & footer nota. Ubah di sini bila ada perubahan.
+ * PENTING: isi alamat, telepon, email, dan rekening dengan data perusahaan yang sebenarnya.
+ */
 return [
-    'name'    => 'OBENG PLUS CAR AUDIO',
-    'address' => 'Jl. VETERAN, RUKO PJKA. SEBELAH BARAT STASIUN PEMALANG',
-    'phone'   => '0896 5961 3386',
-    'phone_wa'=> '6289659613386',
-    'instagram' => '@obengplus01',
-    'facebook'  => 'Obeng Plus',
-    'prefix'  => 'Op',
-    'banks'   => [
-        'BCA : 1320403410 (AGUS RISWANDI)',
-        'BRI : 006901061439501 (AGUS RISWANDI)',
+    'name'      => 'RAHAYU GEMILANG SEJAHTERA',
+    'tagline'   => 'Distributor Alat Kebersihan Rumah Sakit',
+    'address'   => 'ISI ALAMAT PERUSAHAAN DI config/nota.php',
+    'phone'     => '0000 0000 0000',
+    'phone_wa'  => '620000000000',   // nomor WhatsApp format 62..., tanpa + dan spasi
+    'email'     => '',
+    'instagram' => '',
+    'facebook'  => '',
+    'banks'     => [
+        'BANK : ISI NO. REKENING (A.N. ...)',
     ],
-    'footer'  => 'Terimakasih Atas Kepercayaan Anda',
-    'notice'  => 'BARANG YANG SUDAH DIBELI TIDAK DAPAT DITUKAR ATAU DIKEMBALIKAN',
+    'footer'    => 'Terimakasih Atas Kepercayaan Anda',
+    'notice'    => 'BARANG YANG SUDAH DIBELI TIDAK DAPAT DITUKAR ATAU DIKEMBALIKAN',
     // Taruh logo di public/images/nota-logo.png (opsional)
-    'logo'    => 'images/nota-logo.png',
+    'logo'      => 'images/nota-logo.png',
 ];

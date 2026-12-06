@@ -10,7 +10,7 @@
 @section('content')
 <div class="card no-print">
     <div class="card-body">
-        <div class="mb-2 text-muted small">Nota resmi toko (A5) &mdash; cetak, kirim ke WhatsApp pelanggan sebagai PDF, atau unduh.</div>
+        <div class="mb-2 text-muted small">Nota resmi perusahaan (A5) &mdash; cetak, kirim ke WhatsApp pelanggan sebagai PDF, atau unduh.</div>
         @include('admin.sales._nota_actions')
     </div>
 </div>
@@ -30,7 +30,7 @@
 
     <div class="card-body" id="receipt">
         <div class="text-center mb-4">
-            <h2><strong>OBENGPLUS</strong></h2>
+            <h2><strong>RAHAYU GEMILANG SEJAHTERA</strong></h2>
             <p>Struk Penjualan</p>
             <hr>
         </div>
@@ -61,7 +61,7 @@
         <table class="table table-bordered">
             <thead>
                 <tr>
-                    <th>Produk / Jasa</th>
+                    <th>Produk</th>
                     <th>Harga</th>
                     <th>Jumlah</th>
                     <th>Subtotal</th>
@@ -115,7 +115,7 @@
         <hr>
 
         <div class="text-center">
-            <p>Terima kasih telah berbelanja di OBENGPLUS.</p>
+            <p>Terima kasih telah berbelanja di RAHAYU GEMILANG SEJAHTERA.</p>
             <p>Semoga perjalanan Anda menyenangkan!</p>
         </div>
     </div>

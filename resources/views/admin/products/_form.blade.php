@@ -65,13 +65,13 @@
 </div>
 
 <div class="mb-3">
-    <label>Kesesuaian Kendaraan</label>
+    <label>Ukuran / Kemasan</label>
     <input type="text"
            name="compatible_vehicle"
            class="form-control"
            value="{{ old('compatible_vehicle', $product->compatible_vehicle ?? '') }}"
-           placeholder="Contoh: Toyota Avanza 2015-2022">
-    <small class="text-muted">Boleh dikosongkan jika produk bersifat universal.</small>
+           placeholder="Contoh: Jerigen 5 liter">
+    <small class="text-muted">Boleh dikosongkan.</small>
 </div>
 
 <hr>

@@ -4,7 +4,7 @@
 
 @section('content_header')
     <h1>Data Produk</h1>
-    <p class="text-muted">Kelola produk dan persediaan toko OBENGPLUS</p>
+    <p class="text-muted">Kelola produk dan persediaan perusahaan RAHAYU GEMILANG SEJAHTERA</p>
 @stop
 
 @section('content')

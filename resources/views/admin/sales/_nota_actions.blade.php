@@ -15,7 +15,7 @@
         ])->values(),
     ];
     $notaConfig = array_merge(
-        collect(config('nota'))->only(['name', 'address', 'phone', 'instagram', 'facebook', 'banks', 'footer', 'notice'])->all(),
+        collect(config('nota'))->only(['name', 'address', 'phone', 'email', 'instagram', 'facebook', 'banks', 'footer', 'notice'])->all(),
         ['logo' => file_exists(public_path(config('nota.logo'))) ? asset(config('nota.logo')) : null]
     );
 @endphp

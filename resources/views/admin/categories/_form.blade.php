@@ -5,7 +5,7 @@
         name="name"
         class="form-control @error('name') is-invalid @enderror"
         value="{{ old('name', $category->name ?? '') }}"
-        placeholder="Contoh: Lampu Mobil"
+        placeholder="Contoh: Disinfektan & Antiseptik"
         required>
 
     @error('name')
