@@ -18,7 +18,7 @@
            name="company_name"
            class="form-control"
            value="{{ old('company_name', $supplier->company_name ?? '') }}"
-           placeholder="Nama perusahaan pemasok">
+           placeholder="Nama toko atau perusahaan">
 </div>
 
 <div class="row">

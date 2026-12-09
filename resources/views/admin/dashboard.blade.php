@@ -1,11 +1,11 @@
 
 @extends('adminlte::page')
 
-@section('title', 'Dashboard RAHAYU GEMILANG SEJAHTERA')
+@section('title', 'Dashboard OBENGPLUS')
 
 @section('content_header')
-    <h1>Dashboard RAHAYU GEMILANG SEJAHTERA</h1>
-    <p class="text-muted">Ringkasan aktivitas penjualan hari ini.</p>
+    <h1>Dashboard OBENGPLUS</h1>
+    <p class="text-muted">Ringkasan aktivitas toko hari ini.</p>
 @stop
 
 @section('content')

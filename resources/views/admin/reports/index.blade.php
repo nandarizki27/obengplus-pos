@@ -5,7 +5,7 @@
 
 @section('content_header')
     <h1>Laporan Penjualan</h1>
-    <p class="text-muted">Ringkasan dan riwayat penjualan RAHAYU GEMILANG SEJAHTERA.</p>
+    <p class="text-muted">Ringkasan dan riwayat penjualan OBENGPLUS.</p>
 @stop
 
 @section('content')

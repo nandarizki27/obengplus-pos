@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 /**
- * Data dummy POS Rahayu Gemilang Sejahtera (distributor alat kebersihan rumah sakit) untuk demo, pengujian, dan dokumentasi.
+ * Data dummy Obeng Plus POS (toko car audio) untuk demo, pengujian, dan dokumentasi.
  * Mencakup seluruh tabel: users, categories, products, suppliers, purchases,
  * purchase_items, sales, sale_items, expenses, stock_movements.
  *
@@ -16,10 +16,10 @@ use Illuminate\Support\Facades\Hash;
  *   php artisan migrate:fresh --seed --seeder=DummyDataSeeder
  *
  * Login demo (password semua akun: password)
- *   admin@rgs.test  (admin)
- *   kasir1@rgs.test (kasir)
- *   kasir2@rgs.test (kasir)
- *   kasir3@rgs.test (kasir, nonaktif)
+ *   admin@obengplus.test  (admin)
+ *   kasir1@obengplus.test (kasir)
+ *   kasir2@obengplus.test (kasir)
+ *   kasir3@obengplus.test (kasir, nonaktif)
  */
 class DummyDataSeeder extends Seeder
 {
@@ -33,10 +33,10 @@ class DummyDataSeeder extends Seeder
             // ---------- USERS ----------
             $pw = Hash::make('password');
             $users = [
-                ['Nanda Rizki Ramadhan', 'admin@rgs.test', 'admin', 1],
-                ['Sari Kasir', 'kasir1@rgs.test', 'kasir', 1],
-                ['Dimas Pratama', 'kasir2@rgs.test', 'kasir', 1],
-                ['Budi Santoso', 'kasir3@rgs.test', 'kasir', 0],
+                ['Nanda Rizki Ramadhan', 'admin@obengplus.test', 'admin', 1],
+                ['Sari Kasir', 'kasir1@obengplus.test', 'kasir', 1],
+                ['Dimas Pratama', 'kasir2@obengplus.test', 'kasir', 1],
+                ['Budi Santoso', 'kasir3@obengplus.test', 'kasir', 0],
             ];
             foreach ($users as $u) {
                 DB::table('users')->insert([
@@ -47,14 +47,28 @@ class DummyDataSeeder extends Seeder
             $adminId = 1;
             $kasirIds = [2, 3];
 
+            // ---------- JASA ----------
+            foreach ([
+                ['Jasa Pasang Head Unit', 'Pasang head unit/monitor, termasuk kabel pengait', 150000],
+                ['Jasa Pasang Speaker', 'Per titik speaker', 75000],
+                ['Jasa Pasang Subwoofer & Power', 'Termasuk perapian kabel', 200000],
+                ['Jasa Pasang Lampu', 'Lampu utama/kabut', 100000],
+                ['Jasa Pasang Kamera Mundur', null, 125000],
+            ] as $svc) {
+                DB::table('services')->insert([
+                    'name' => $svc[0], 'description' => $svc[1], 'price' => $svc[2], 'is_active' => 1,
+                    'created_at' => $now, 'updated_at' => $now,
+                ]);
+            }
+
             // ---------- CATEGORIES ----------
             $cats = [
-                ['Disinfektan & Antiseptik', 'Disinfektan, antiseptik, alkohol, dan hand sanitizer', 1],
-                ['Pembersih Lantai & Permukaan', 'Pembersih lantai, kaca, toilet, dan permukaan', 1],
-                ['Peralatan Pel & Sapu', 'Mop, kain pel, sapu, dan troli cleaning service', 1],
-                ['Perlengkapan Sanitasi', 'Tisu, paper towel, dan sabun cuci tangan', 1],
-                ['APD & Sarung Tangan', 'Masker, sarung tangan, dan apron sekali pakai', 1],
-                ['Pengelolaan Limbah', 'Kantong sampah medis, tempat sampah, dan safety box', 1],
+                ['Head Unit & Monitor', 'Head unit, monitor, dan layar audio mobil', 1],
+                ['Speaker & Subwoofer', 'Speaker, tweeter, subwoofer, dan power', 1],
+                ['Lampu Mobil', 'Lampu utama, kabut, sein, dan interior', 1],
+                ['Aksesoris Interior', 'Sarung jok, karpet, dan perlengkapan kabin', 1],
+                ['Kelistrikan', 'Aki, klakson, kabel, dan sekering', 1],
+                ['Perawatan Mobil', 'Pembersih, wax, dan perawatan bodi', 0],
             ];
             foreach ($cats as $c) {
                 DB::table('categories')->insert([
@@ -63,28 +77,28 @@ class DummyDataSeeder extends Seeder
             }
 
             // ---------- PRODUCTS ----------
-            // [kategori, sku, nama, merek, kemasan, harga beli, harga jual, stok akhir, stok minimum, aktif]
+            // [kategori, sku, nama, merek, kendaraan, harga beli, harga jual, stok akhir, stok minimum, aktif]
             $products = [
-                [1, 'DIS-001', 'Disinfektan Hospital Grade 5 L', 'Wipol Pro', 'Jerigen 5 L', 95000, 135000, 24, 8, 1],
-                [1, 'DIS-002', 'Antiseptik Chlorhexidine 4% 1 L', 'Hibiscrub', 'Botol 1 L', 110000, 155000, 18, 6, 1],
-                [1, 'DIS-003', 'Hand Sanitizer Gel 500 ml', 'Dettol', 'Botol pump 500 ml', 32000, 52000, 60, 20, 1],
-                [1, 'DIS-004', 'Cairan Alkohol 70% 5 L', 'OneMed', 'Jerigen 5 L', 120000, 170000, 14, 6, 1],
-                [2, 'LNT-001', 'Pembersih Lantai Antibakteri 5 L', 'SOS', 'Jerigen 5 L', 58000, 89000, 30, 10, 1],
-                [2, 'LNT-002', 'Pembersih Kaca & Permukaan 1 L', 'Mr Muscle', 'Botol 1 L', 24000, 39000, 36, 12, 1],
-                [2, 'LNT-003', 'Pembersih Toilet 1 L', 'Harpic', 'Botol 1 L', 21000, 35000, 40, 12, 1],
-                [3, 'PEL-001', 'Mop Microfiber Set + Ember Peras', 'Kleenco', 'Set', 185000, 265000, 12, 5, 1],
-                [3, 'PEL-002', 'Kain Pel Microfiber 40 cm (Refill)', 'Kleenco', 'Pcs', 28000, 45000, 45, 15, 1],
-                [3, 'PEL-003', 'Sapu Lantai Nylon Gagang Panjang', 'Lion Star', 'Pcs', 22000, 38000, 28, 10, 1],
-                [3, 'PEL-004', 'Troli Cleaning Service 2 Ember', 'Kleenco', 'Unit', 1250000, 1650000, 4, 2, 1],
-                [4, 'SAN-001', 'Tisu Toilet Jumbo Roll Isi 12', 'Nice', 'Karton', 68000, 98000, 22, 8, 1],
-                [4, 'SAN-002', 'Sabun Cuci Tangan Antiseptik 5 L', 'Lifebuoy', 'Jerigen 5 L', 85000, 125000, 3, 6, 1],
-                [4, 'SAN-003', 'Paper Towel Interfold Isi 20', 'Paseo', 'Karton', 74000, 110000, 16, 6, 1],
-                [5, 'APD-001', 'Masker Medis 3 Ply (Box 50)', 'Sensi', 'Box 50 pcs', 24000, 38000, 80, 30, 1],
-                [5, 'APD-002', 'Sarung Tangan Nitrile M (Box 100)', 'Sensi', 'Box 100 pcs', 62000, 92000, 50, 20, 1],
-                [5, 'APD-003', 'Apron Plastik Sekali Pakai (Isi 100)', 'OneMed', 'Pak', 48000, 75000, 2, 6, 1],
-                [6, 'LMB-001', 'Kantong Sampah Medis Kuning 60x80 (Isi 50)', 'Medibag', 'Pak', 42000, 68000, 35, 12, 1],
-                [6, 'LMB-002', 'Tempat Sampah Injak 50 L', 'Lion Star', 'Unit', 145000, 215000, 10, 4, 1],
-                [6, 'LMB-003', 'Safety Box Limbah Tajam 5 L (Lama)', 'OneMed', 'Pcs', 9000, 15000, 0, 10, 0],
+                [1, 'AUD-001', 'Head Unit Android 9 inch 2/32GB', 'Pioneer', 'Universal 2DIN', 1250000, 1650000, 6, 3, 1],
+                [1, 'AUD-002', 'Head Unit Android 10 inch 4/64GB', 'Kenwood', 'Universal 2DIN', 1850000, 2400000, 4, 3, 1],
+                [1, 'AUD-003', 'Kamera Mundur HD Night Vision', 'Alpine', 'Universal', 85000, 140000, 18, 6, 1],
+                [2, 'SPK-001', 'Speaker Coaxial 6.5 inch', 'JBL', 'Universal', 210000, 310000, 14, 5, 1],
+                [2, 'SPK-002', 'Speaker Split 2 Way 6.5 inch', 'Hertz', 'Universal', 650000, 890000, 7, 3, 1],
+                [2, 'SPK-003', 'Subwoofer Aktif Kolong 8 inch', 'Pioneer', 'Universal', 780000, 1050000, 5, 3, 1],
+                [2, 'SPK-004', 'Power Amplifier 4 Channel', 'Kenwood', 'Universal', 720000, 980000, 8, 3, 1],
+                [3, 'LMP-001', 'Lampu LED Headlight H4 6000K', 'Philips', 'Avanza, Xenia, Jazz', 185000, 265000, 24, 8, 1],
+                [3, 'LMP-002', 'Lampu Kabut Fog Lamp Universal', 'Osram', 'Universal', 120000, 175000, 5, 8, 1],
+                [3, 'LMP-003', 'Bohlam Sein LED Amber T20', 'Hella', 'Universal', 22000, 38000, 55, 20, 1],
+                [3, 'LMP-004', 'Lampu Plafon LED Interior Set', 'Philips', 'Universal', 45000, 75000, 20, 8, 1],
+                [4, 'INT-001', 'Sarung Jok Kulit Sintetis Set Full', 'Mobilku', 'Avanza, Ertiga', 780000, 1150000, 4, 4, 1],
+                [4, 'INT-002', 'Karpet Dasar Karet 3 Baris', 'Lasfit', 'Innova Reborn', 340000, 495000, 11, 5, 1],
+                [4, 'INT-003', 'Cover Setir Kulit Universal', 'Momo', 'Universal', 60000, 110000, 16, 6, 1],
+                [5, 'ELK-001', 'Aki Kering 45Ah NS60', 'GS Astra', 'Universal', 720000, 895000, 9, 4, 1],
+                [5, 'ELK-002', 'Klakson Keong Twin Tone 12V', 'Denso', 'Universal', 85000, 135000, 2, 6, 1],
+                [5, 'ELK-003', 'Kabel Power Audio 8 Gauge (5 m)', 'Kicker', 'Universal', 120000, 185000, 12, 5, 1],
+                [6, 'CLN-001', 'Wax Poles Body Mobil 500ml', 'Meguiars', 'Universal', 68000, 105000, 30, 10, 1],
+                [6, 'CLN-002', 'Kanebo Microfiber Premium 40x40', 'Sonax', 'Universal', 18000, 32000, 40, 15, 1],
+                [4, 'INT-004', 'Karpet Dasar Karet 2 Baris (Lama)', 'Lasfit', 'Avanza Lama', 280000, 390000, 0, 3, 0],
             ];
             $stockNow = [];
             $productRows = [];
@@ -100,17 +114,17 @@ class DummyDataSeeder extends Seeder
                     'id' => $pid, 'category_id' => $p['cat'], 'sku' => $p['sku'], 'name' => $p['name'], 'brand' => $p['brand'],
                     'compatible_vehicle' => $p['veh'], 'purchase_price' => $p['cost'], 'selling_price' => $p['price'],
                     'stock' => 0, 'minimum_stock' => $p['min'],
-                    'description' => 'Produk berkualitas untuk kebutuhan kebersihan fasilitas kesehatan.',
+                    'description' => 'Produk berkualitas untuk kebutuhan audio dan kendaraan Anda.',
                     'image' => null, 'is_active' => $p['active'], 'created_at' => $now, 'updated_at' => $now,
                 ]);
             }
 
             // ---------- SUPPLIERS ----------
             $suppliers = [
-                ['Hendra Wijaya', 'PT Medika Sanitasi Nusantara', '081234567801', 'hendra@medikasanitasi.test', 'Jl. Raya Industri No. 12, Jakarta Timur', 1],
-                ['Dewi Lestari', 'CV Bersih Sehat Abadi', '081298765402', 'dewi@bersihsehat.test', 'Jl. Gajah Mada No. 45, Semarang', 1],
-                ['Agus Prasetyo', 'UD Prima Kimia', '082112345603', null, 'Jl. Rungkut Industri No. 8, Surabaya', 1],
-                ['Rina Kusuma', 'PT Alkes Mitra Utama', '085712345604', 'rina@alkesmitra.test', 'Jl. Pandanaran No. 20, Semarang', 0],
+                ['Hendra Wijaya', 'PT Sinar Otomotif', '081234567801', 'hendra@sinarotomotif.test', 'Jl. Pemuda No. 12, Semarang', 1],
+                ['Dewi Lestari', 'CV Maju Jaya Auto', '081298765402', 'dewi@majujaya.test', 'Jl. Gajah Mada No. 45, Semarang', 1],
+                ['Agus Prasetyo', 'UD Prima Audio', '082112345603', null, 'Jl. Veteran No. 8, Pemalang', 1],
+                ['Rina Kusuma', 'PT Cahaya Elektrik', '085712345604', 'rina@cahayaelektrik.test', 'Jl. Pandanaran No. 20, Semarang', 0],
             ];
             foreach ($suppliers as $s) {
                 DB::table('suppliers')->insert([
@@ -159,8 +173,8 @@ class DummyDataSeeder extends Seeder
 
             // ---------- PENJUALAN ----------
             $customers = [
-                ['RS Sehat Sentosa', '081234567890'], ['Klinik Pratama Medika', '082145678901'], ['RSIA Kasih Bunda', '085612345678'],
-                ['Lab Klinik Husada', '081377788899'], ['Apotek Sehat Farma', '087812345670'], ['Puskesmas Mekar Jaya', '081911122233'],
+                ['Budi Santoso', '081234567890'], ['Siti Aminah', '082145678901'], ['Rudi Hartono', '085612345678'],
+                ['Ahmad Fauzi', '081377788899'], ['Dewi Anggraini', '087812345670'], ['Bengkel Maju Motor', '081911122233'],
             ];
             $sold = array_fill_keys(array_keys($productRows), 0);
             $saleCount = 36;
@@ -188,7 +202,7 @@ class DummyDataSeeder extends Seeder
                     'invoice_number' => 'INV-' . $date->format('YmdHis') . '-' . sprintf('%04d', $n),
                     'user_id' => $kasirIds[$n % 2], 'total' => $total, 'paid_amount' => $paid, 'change_amount' => $paid - $total,
                     'payment_method' => $method, 'sale_date' => $date,
-                    'notes' => $n % 7 === 0 ? 'Pengiriman ke lokasi pelanggan' : null,
+                    'notes' => $n % 7 === 0 ? 'Pemasangan dilakukan di toko' : null,
                     'customer_name' => $customer[0], 'customer_phone' => $customer[1], 'discount' => $discount,
                     'created_at' => $date, 'updated_at' => $date,
                 ]);
@@ -202,9 +216,9 @@ class DummyDataSeeder extends Seeder
 
             // ---------- PENYESUAIAN STOK MANUAL ----------
             $adjustments = [
-                [27, 15, 'keluar', 1, 'Kemasan bocor saat penyimpanan'],
+                [27, 15, 'keluar', 1, 'Barang rusak saat pemasangan'],
                 [14, 10, 'masuk', 2, 'Koreksi hasil stok opname'],
-                [8, 16, 'keluar', 1, 'Dipakai sebagai sampel untuk calon pelanggan'],
+                [8, 16, 'keluar', 1, 'Dipakai untuk demo di etalase'],
                 [4, 3, 'masuk', 5, 'Retur dari pelanggan'],
             ];
             $adjNet = array_fill_keys(array_keys($productRows), 0);
@@ -244,16 +258,16 @@ class DummyDataSeeder extends Seeder
 
             // ---------- PENGELUARAN ----------
             $expenses = [
-                [28, 'Listrik', 'Tagihan listrik kantor dan gudang bulan lalu', 850000, 'transfer'],
-                [28, 'Internet', 'Langganan internet kantor', 350000, 'transfer'],
-                [26, 'Gaji', 'Gaji karyawan', 3500000, 'transfer'],
+                [28, 'Listrik', 'Tagihan listrik toko bulan lalu', 850000, 'transfer'],
+                [28, 'Internet', 'Langganan internet toko', 350000, 'transfer'],
+                [26, 'Gaji', 'Gaji karyawan kasir', 3500000, 'transfer'],
                 [24, 'Perlengkapan Toko', 'Kertas nota dan alat tulis', 185000, 'cash'],
                 [20, 'Transportasi', 'Ongkos kirim barang dari supplier', 120000, 'cash'],
                 [17, 'Air', 'Tagihan air', 95000, 'cash'],
-                [15, 'Perawatan', 'Servis AC dan kebersihan kantor', 250000, 'cash'],
-                [11, 'Lainnya', 'Konsumsi tamu dan pelanggan', 75000, 'cash'],
-                [9, 'Perlengkapan Toko', 'Rak gudang tambahan', 650000, 'qris'],
-                [6, 'Transportasi', 'Bensin pengiriman barang ke rumah sakit', 100000, 'cash'],
+                [15, 'Perawatan', 'Servis AC dan kebersihan ruko', 250000, 'cash'],
+                [11, 'Lainnya', 'Konsumsi pelanggan dan tamu', 75000, 'cash'],
+                [9, 'Perlengkapan Toko', 'Rak etalase tambahan', 650000, 'qris'],
+                [6, 'Transportasi', 'Bensin pengantaran barang', 100000, 'cash'],
                 [2, 'Listrik', 'Token listrik tambahan', 200000, 'qris'],
             ];
             foreach ($expenses as $n => [$daysAgo, $cat, $desc, $amount, $method]) {
@@ -271,7 +285,7 @@ class DummyDataSeeder extends Seeder
     /** Jumlah beli deterministik per produk (barang mahal 1 unit, barang murah boleh lebih). */
     private static function productQty(int $productId, int $n): int
     {
-        $cheap = [3, 6, 7, 9, 10, 15, 16, 18];
+        $cheap = [3, 10, 11, 14, 18, 19];
 
         return in_array($productId, $cheap, true) ? 1 + ($n + $productId) % 3 : 1 + (($n + $productId) % 5 === 0 ? 1 : 0);
     }

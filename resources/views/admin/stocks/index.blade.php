@@ -4,7 +4,7 @@
 
 @section('content_header')
     <h1>Persediaan Barang</h1>
-    <p class="text-muted">Pantau kondisi stok produk RAHAYU GEMILANG SEJAHTERA.</p>
+    <p class="text-muted">Pantau kondisi stok produk OBENGPLUS.</p>
 @stop
 
 @section('content')

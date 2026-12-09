@@ -172,18 +172,16 @@ a { text-underline-offset: .18em; }
   opacity: 1 !important;
   box-shadow: none !important;
 }
-/* Logo gambar disembunyikan: sidebar hanya menampilkan teks nama perusahaan.
+/* Logo gambar disembunyikan: sidebar hanya menampilkan teks OBENGPLUS.
    Hapus aturan ini untuk menampilkan kembali logo (images/obengplus-mark.svg). */
 .sidebar-brand .brand-link .brand-image,
 .sidebar-brand .brand-link .brand-image-xs { display: none; }
 .sidebar-brand .brand-text {
   margin: 0;
   font-family: var(--ob-font-display);
-  font-size: .82rem;
+  font-size: 1.12rem;
   font-weight: 700 !important;
-  letter-spacing: .08em;
-  line-height: 1.25;
-  white-space: normal;
+  letter-spacing: .16em;
   color: var(--ob-gold-light);
 }
 .sidebar-brand .brand-text b { font-weight: 700; }

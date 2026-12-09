@@ -36,7 +36,7 @@ class ProductDeletionTest extends TestCase
 
     private function product(array $overrides = []): Product
     {
-        $category = Category::firstOrCreate(['name' => 'Disinfektan'], ['is_active' => true]);
+        $category = Category::firstOrCreate(['name' => 'Audio'], ['is_active' => true]);
 
         return Product::create(array_merge([
             'category_id' => $category->id,

@@ -1,4 +1,4 @@
-/* Nota Rahayu Gemilang Sejahtera: dibuat sebagai PDF (jsPDF) meniru nota kertas toko, ukuran A5. */
+/* Nota Obeng Plus: dibuat sebagai PDF (jsPDF) meniru nota kertas toko, ukuran A5. */
 (function () {
   'use strict';
   var ROWS = 16, M = 8, W = 148, H_FULL = 210, SIGN_H = 21;
@@ -48,7 +48,7 @@
     doc.setFont('helvetica', 'bold'); doc.setFontSize(6.3);
     doc.text(cfg.address, tx, 20, { maxWidth: 92 - (tx - M) });
     doc.setFont('helvetica', 'normal'); doc.setFontSize(7.2);
-    doc.text(['Telp/WA ' + cfg.phone, cfg.email ? 'Email ' + cfg.email : '', cfg.instagram ? 'IG ' + cfg.instagram : ''].filter(Boolean).join('    '), M, 27);
+    doc.text('WA ' + cfg.phone + '    IG ' + cfg.instagram + '    FB ' + cfg.facebook, M, 27);
 
     // nomor nota
     // nomor invoice (mis. INV-20261201104129-KTD7), font mengecil otomatis agar muat

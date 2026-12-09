@@ -37,7 +37,7 @@ return [
     |
     */
 
-    'title' => 'RAHAYU GEMILANG SEJAHTERA',
+    'title' => 'OBENGPLUS',
     'title_prefix' => '',
     'title_postfix' => '',
 
@@ -77,12 +77,12 @@ return [
     |
     */
 
-    'logo' => '<b>RAHAYU GEMILANG SEJAHTERA</b>',
+    'logo' => '<b>OBENGPLUS</b>',
     'logo_img' => 'images/obengplus-mark.svg',
     'logo_img_class' => 'brand-image',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs opacity-75',
-    'logo_img_alt' => 'RAHAYU GEMILANG SEJAHTERA',
+    'logo_img_alt' => 'OBENGPLUS',
 
     /*
     |--------------------------------------------------------------------------
@@ -801,6 +801,12 @@ return [
     ],
 ],
 
+    [
+        'text' => 'Jasa',
+        'route' => 'admin.services.index',
+        'icon' => 'bi bi-tools',
+        'can' => 'admin-access',
+    ],
     [
         'text' => 'Persediaan',
         'route' => 'admin.stocks.index',

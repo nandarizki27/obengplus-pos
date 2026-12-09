@@ -2,7 +2,7 @@
     <div class="mb-8">
         <h1 class="font-serif text-3xl font-semibold tracking-tight text-ink">Selamat datang</h1>
         <div class="mt-3 h-[3px] w-10 rounded bg-gradient-to-r from-brass-deep to-brass"></div>
-        <p class="mt-4 text-[15px] text-gray-500">Masuk untuk melanjutkan ke sistem kasir RAHAYU GEMILANG SEJAHTERA.</p>
+        <p class="mt-4 text-[15px] text-gray-500">Masuk untuk melanjutkan ke sistem kasir OBENGPLUS.</p>
     </div>
 
     <!-- Session Status -->
